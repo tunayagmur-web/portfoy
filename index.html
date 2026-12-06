@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yağmur Tuna | Portfolyo</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Menü -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#giris">Yağmur Tuna</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+        aria-controls="menu" aria-expanded="false" aria-label="Menüyü aç">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#giris">Ana Sayfa</a></li>
+          <li class="nav-item"><a class="nav-link" href="#hakkimda">Hakkımda</a></li>
+          <li class="nav-item"><a class="nav-link" href="#yetenekler">Yetenekler</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projeler">Projeler</a></li>
+          <li class="nav-item"><a class="nav-link" href="#iletisim">İletişim</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Giriş (Hero) -->
+  <header id="giris" class="bg-primary text-white text-center d-flex align-items-center min-vh-100">
+    <div class="container">
+      <h1 class="display-3 fw-bold">Merhaba, Ben Yağmur Tuna</h1>
+      <p class="lead mb-4">Web tasarımına yeni başlayan bir öğrenci</p>
+      <a href="#projeler" class="btn btn-light btn-lg me-2">Projelerime Bak</a>
+      <a href="#iletisim" class="btn btn-outline-light btn-lg">İletişim</a>
+    </div>
+  </header>
+
+  <!-- Hakkımda -->
+  <section id="hakkimda" class="py-5">
+    <div class="container">
+      <h2 class="text-center mb-5">Hakkımda</h2>
+      <div class="row align-items-center g-4">
+        <div class="col-md-4 text-center">
+          <img src="img/profil.jpg" class="img-fluid rounded-circle shadow" alt="Profil fotoğrafı" width="250">
+        </div>
+        <div class="col-md-8">
+          <p>Bilecikte bilgisayar programcılığı okuyorum.</p>
+          <ul class="list-unstyled">
+            <li><i class="bi bi-geo-alt-fill text-primary"></i> Bilecik</li>
+            <li><i class="bi bi-mortarboard-fill text-primary"></i> Bilgisayar Programcılığı</li>
+            <li><i class="bi bi-envelope-fill text-primary"></i> eposta@ornek.com</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Yetenekler -->
+  <section id="yetenekler" class="py-5 bg-light">
+    <div class="container">
+      <h2 class="text-center mb-5">Yetenekler</h2>
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <p class="mb-1">HTML</p>
+          <div class="progress mb-3" role="progressbar" aria-label="HTML" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar" style="width: 90%">90%</div>
+          </div>
+
+          <p class="mb-1">CSS</p>
+          <div class="progress mb-3" role="progressbar" aria-label="CSS" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar bg-success" style="width: 75%">75%</div>
+          </div>
+
+          <p class="mb-1">Bootstrap</p>
+          <div class="progress mb-4" role="progressbar" aria-label="Bootstrap" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar bg-warning text-dark" style="width: 60%">60%</div>
+          </div>
+
+          <span class="badge text-bg-primary">Git</span>
+          <span class="badge text-bg-secondary">VS Code</span>
+          <span class="badge text-bg-success">Responsive</span>
+          <span class="badge text-bg-info">Figma</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projelerim -->
+  <section id="projeler" class="py-5">
+    <div class="container">
+      <h2 class="text-center mb-5">Projelerim</h2>
+      <div class="row row-cols-1 row-cols-md-3 g-4">
+        <div class="col">
+          <div class="card h-100 shadow-sm">
+            <div class="bg-primary-subtle text-primary text-center py-5">
+              <i class="bi bi-code-slash fs-1"></i>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title h5">Kediler</h3>
+              <p class="card-text">Kedi cinsleri ve bakımıyla ilgili bilgiler.</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pb-3">
+              <a href="../4-hafta-kediler/index.html" class="btn btn-primary btn-sm">Detay</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card h-100 shadow-sm">
+            <div class="bg-primary-subtle text-primary text-center py-5">
+              <i class="bi bi-code-slash fs-1"></i>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title h5">Köpekler</h3>
+              <p class="card-text">Köpek cinsleri ve bakımıyla ilgili bilgiler.</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pb-3">
+              <a href="../5-hafta-kopekler/index.html" class="btn btn-primary btn-sm">Detay</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card h-100 shadow-sm">
+            <div class="bg-primary-subtle text-primary text-center py-5">
+              <i class="bi bi-code-slash fs-1"></i>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title h5">Html Tagları</h3>
+              <p class="card-text">Html taglarıyla ilgili bilgiler.</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pb-3">
+              <a href="../html.tagları/index.html" class="btn btn-primary btn-sm">Detay</a>
+            </div>
+          </div>
+        </div>
+
+    <div class="col">
+          <div class="card h-100 shadow-sm">
+            <div class="bg-primary-subtle text-primary text-center py-5">
+              <i class="bi bi-code-slash fs-1"></i>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title h5">Isparta Gülleri</h3>
+              <p class="card-text">Isparta gülleri hakkında bilgiler.</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pb-3">
+              <a href="../isparta-gülleri/index.html" class="btn btn-primary btn-sm">Detay</a>
+            </div>
+          </div>
+    </div>
+
+     <div class="col">
+          <div class="card h-100 shadow-sm">
+            <div class="bg-primary-subtle text-primary text-center py-5">
+              <i class="bi bi-code-slash fs-1"></i>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title h5">Ürün Sayfası</h3>
+              <p class="card-text">Ürün hakkında bilgiler.</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pb-3">
+              <a href="../urun-sayfasi/index.html" class="btn btn-primary btn-sm">Detay</a>
+            </div>
+          </div>
+    </div>
+
+    <div class="col">
+          <div class="card h-100 shadow-sm">
+            <div class="bg-primary-subtle text-primary text-center py-5">
+              <i class="bi bi-code-slash fs-1"></i>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title h5">Sporlar</h3>
+              <p class="card-text">Bilinmeyen sporlar hakkında bilgiler.</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pb-3">
+              <a href="../sporlar/index.html" class="btn btn-primary btn-sm">Detay</a>
+            </div>
+          </div>
+        </div>
+        </div>
+    </div>
+  </section>
+
+  <!-- İletişim -->
+  <section id="iletisim" class="py-5 bg-light">
+    <div class="container">
+      <h2 class="text-center mb-5">İletişim</h2>
+      <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+          <form>
+            <div class="mb-3">
+              <label for="ad" class="form-label">Ad Soyad</label>
+              <input type="text" class="form-control" id="ad" placeholder="Adınız" required>
+            </div>
+            <div class="mb-3">
+              <label for="eposta" class="form-label">E-posta</label>
+              <input type="email" class="form-control" id="eposta" placeholder="ornek@mail.com" required>
+            </div>
+            <div class="mb-3">
+              <label for="mesaj" class="form-label">Mesajınız</label>
+              <textarea class="form-control" id="mesaj" rows="4" required></textarea>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input" type="checkbox" id="kopya">
+              <label class="form-check-label" for="kopya">Mesajın bir kopyasını bana gönder</label>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Gönder</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white-50 text-center py-4">
+    <div class="container">
+      <p class="mb-2">
+        <a href="#" class="text-white me-3" aria-label="GitHub"><i class="bi bi-github fs-4"></i></a>
+        <a href="#" class="text-white me-3" aria-label="LinkedIn"><i class="bi bi-linkedin fs-4"></i></a>
+        <a href="#" class="text-white" aria-label="E-posta"><i class="bi bi-envelope-fill fs-4"></i></a>
+      </p>
+      <small>&copy; 2026 Yağmur Tuna. Tüm hakları saklıdır.</small>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
