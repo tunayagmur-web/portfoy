@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NİŞSPOR | Bilinmeyen Sporlar</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6f9;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+
+    /* Üst Menü */
+    header {
+      background-color: #0f172a;
+      color: #ffffff;
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: #38bdf8;
+    }
+
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #38bdf8;
+    }
+
+    /* Karşılama Alanı (Hero) */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 70px 20px;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: #cbd5e1;
+      font-size: 16px;
+    }
+
+    /* Filtre Butonları */
+    .filtreler {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filtre-btn {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 8px 18px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .filtre-btn:hover,
+    .filtre-btn.aktif {
+      background-color: #38bdf8;
+      color: #0f172a;
+      font-weight: 600;
+      border-color: #38bdf8;
+    }
+
+    /* Ana İçerik Alanı */
+    .container {
+      max-width: 1120px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .bolum-baslik {
+      font-size: 26px;
+      margin-bottom: 24px;
+      color: #0f172a;
+      border-left: 5px solid #2563eb;
+      padding-left: 12px;
+    }
+
+    /* Spor Kartları Izgarası */
+    .spor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+
+    .spor-karti {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .etiket {
+      display: inline-block;
+      background-color: #e0f2fe;
+      color: #0369a1;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .spor-karti h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+
+    .spor-karti p {
+      font-size: 14px;
+      color: #475569;
+      margin-bottom: 12px;
+    }
+
+    .bilgi-satiri {
+      background-color: #f8fafc;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #334155;
+      margin-bottom: 14px;
+    }
+
+    .kural-btn {
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      width: 100%;
+    }
+
+    .kural-btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    /* Açılır Kural Kutusu */
+    .kurallar-kutu {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      background-color: #f1f5f9;
+      border-left: 4px solid #2563eb;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    .kurallar-kutu ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .kurallar-kutu li {
+      margin-bottom: 6px;
+    }
+
+    /* Hakkında ve Footer */
+    .hakkinda-kutu {
+      margin-top: 50px;
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 26px;
+    }
+
+    footer {
+      margin-top: 50px;
+      background-color: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="logo">NİŞ<span>SPOR</span></a>
+    <nav>
+      <a href="#spor-dallari">Spor Dalları</a>
+      <a href="#hakkinda">Hakkında</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Bilinenlerin Ötesindeki Sporları Keşfet</h1>
+    <p>Futbol ve basketbolun ötesine geçin. Dünyanın dört bir yanından az bilinen, kurallarıyla şaşırtan ve adrenalin dolu alternatif spor dallarını yakından tanıyın.</p>
+
+    <div class="filtreler">
+      <button class="filtre-btn aktif" onclick="filtrele('hepsi', this)">Tümü (8 Spor)</button>
+      <button class="filtre-btn" onclick="filtrele('geleneksel', this)">Geleneksel</button>
+      <button class="filtre-btn" onclick="filtrele('su', this)">Su Sporu</button>
+      <button class="filtre-btn" onclick="filtrele('zihin', this)">Zihin &amp; Fizik</button>
+      <button class="filtre-btn" onclick="filtrele('karma', this)">Karma &amp; Akrobatik</button>
+    </div>
+  </section>
+
+  <main class="container" id="spor-dallari">
+    <h2 class="bolum-baslik">Alternatif Spor Dalları</h2>
+
+    <div class="spor-grid">
+      <!-- 1. Sepak Takraw -->
+      <article class="spor-karti" data-kategori="geleneksel">
+        <div>
+          <span class="etiket">Geleneksel · Güneydoğu Asya</span>
+          <h3>Sepak Takraw</h3>
+          <p>Ayak voleybolu olarak da bilinen bu sporda oyuncular, rattan ağacından yapılan topu file üzerinden geçirmek için akrobatik röveşatalar kullanır.</p>
+          <div class="bilgi-satiri"><strong>Oyuncu Sayısı:</strong> 3'e 3 &nbsp;|&nbsp; <strong>Yasak:</strong> Elleri ve kolları kullanmak</div>
+        </div>
+        <div>
+          <button class="kural-btn" onclick="kuralAcKapat(this)">Kuralları İncele</button>
+          <div class="kurallar-kutu">
+            <strong>Temel Kurallar:</strong>
+            <ul>
+              <li>Badminton sahası boyutlarında bir alanda ve 1.52 metre yüksekliğindeki fileyle oynanır.</li>
+              <li>Her takımın topu karşı sahaya göndermek için maksimum 3 dokunuş hakkı vardır.</li>
+              <li>Ayak, diz, göğüs ve kafa serbesttir; kol ve el teması fauldür.</li>
+              <li>Setler 21 sayı üzerinden oynanır.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Sualtı Hokeyi -->
+      <article class="spor-karti" data-kategori="su">
+        <div>
+          <span class="etiket">Su Sporu · İngiltere (1954)</span>
+          <h3>Sualtı Hokeyi (Octopush)</h3>
+          <p>Yüzme havuzunun tabanında, nefes tutarak oynanan hızlı bir takım sporudur. Amaç, kurşun kaplı diski kısa sopalarla rakip kaleye itmektir.</p>
+          <div class="bilgi-satiri"><strong>Oyuncu Sayısı:</strong> 6'ya 6 (Suda) &nbsp;|&nbsp; <strong>Ekipman:</strong> Şnorkel, palet, eldiven, kısa sopa</div>
+        </div>
+        <div>
+          <button class="kural-btn" onclick="kuralAcKapat(this)">Kuralları İncele</button>
+          <div class="kurallar-kutu">
+            <strong>Temel Kurallar:</strong>
+            <ul>
+              <li>2–4 metre derinliğindeki havuzların tabanında oksijen tüpü olmadan nefes tutularak oynanır.</li>
+              <li>1.3 kg ağırlığındaki kurşun disk (puck) suyun dibinden kaydırılır.</li>
+              <li>Oyuncular diske elleriyle dokunamaz, sadece 30 cm'lik sopaları kullanabilir.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Satranç Boksu -->
+      <article class="spor-karti" data-kategori="zihin">
+        <div>
+          <span class="etiket">Zihin &amp; Fizik · Almanya / Hollanda</span>
+          <h3>Satranç Boksu</h3>
+          <p>Zeka ve fiziksel gücün ekstrem birleşimi. Sporcular bir raunt hızlı satranç oynar, bir sonraki raunt ringde boks yapar.</p>
+          <div class="bilgi-satiri"><strong>Format:</strong> 11 Raunt (6 Satranç, 5 Boks) &nbsp;|&nbsp; <strong>Kazanma:</strong> Nakavt veya Şah-Mat</div>
+        </div>
+        <div>
+          <button class="kural-btn" onclick="kuralAcKapat(this)">Kuralları İncele</button>
+          <div class="kurallar-kutu">
+            <strong>Temel Kurallar:</strong>
+            <ul>
+              <li>Maç 3 dakikalık hızlı satranç raundu ile başlar, ardından 3 dakikalık boks raunduna geçilir.</li>
+              <li>Rauntlar arasında 1 dakikalık dinlenme ve eldiven giyme/çıkarma süresi vardır.</li>
+              <li>Satrançta şah-mat olan, süresi biten veya ringde nakavt olan oyuncu kaybeder.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Kabaddi -->
+      <article class="spor-karti" data-kategori="geleneksel">
+        <div>
+          <span class="etiket">Geleneksel · Hindistan</span>
+          <h3>Kabaddi</h3>
+          <p>Temas sporlarının en eskilerinden biri. Akıncı oyuncu, tek nefeste "kabaddi" kelimesini tekrarlayarak rakip sahaya geçer ve dokunup kaçmaya çalışır.</p>
+          <div class="bilgi-satiri"><strong>Oyuncu Sayısı:</strong> 7'ye 7 &nbsp;|&nbsp; <strong>Özellik:</strong> Hiçbir ekipman kullanılmaz</div>
+        </div>
+        <div>
+          <button class="kural-btn" onclick="kuralAcKapat(this)">Kuralları İncele</button>
+          <div class="kurallar-kutu">
+            <strong>Temel Kurallar:</strong>
+            <ul>
+              <li>Hücum eden oyuncu (Raider) nefes almadan "Kabaddi, kabaddi..." diyerek rakip yarı sahaya geçer.</li>
+              <li>Rakip savunmacılara dokunup kendi sahasına dönerse, dokunduğu kişi sayısı kadar puan alır.</li>
+              <li>Savunma takımı akıncıyı tutarak kendi sahasına dönmesini engellemeye çalışır.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. Bossaball -->
+      <article class="spor-karti" data-kategori="karma">
+        <div>
+          <span class="etiket">Akrobatik · İspanya</span>
+          <h3>Bossaball</h3>
+          <p>Voleybol, futbol ve jimnastiğin şişme trambolinler üzerinde, samba müzikleri eşliğinde birleştiği yüksek enerjili bir spor dalıdır.</p>
+          <div class="bilgi-satiri"><strong>Oyuncu Sayısı:</strong> 4'e 4 veya 5'e 5 &nbsp;|&nbsp; <strong>Zemin:</strong> Şişme hava yastığı ve trambolin</div>
+        </div>
+        <div>
+          <button class="kural-btn" onclick="kuralAcKapat(this)">Kuralları İncele</button>
+          <div class="kurallar-kutu">
+            <strong>Temel Kurallar:</strong>
+            <ul>
+              <li>File merkezinin iki yanında oyuncuların çok yükseğe zıplayabilmesi için trambolinler bulunur.</li>
+              <li>Topa el veya ayakla vurulabilir; ayakla yapılan smaçlar ekstra puan kazandırır.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6. Avrupa Kano Polosu -->
+      <article class="spor-karti" data-kategori="su">
+        <div>
+          <span class="etiket">Su Sporu · Avrupa</span>
+          <h3>Avrupa Kano Polosu</h3>
+          <p>Su topu, basketbol ve kano yarışlarının karışımıdır. Oyuncular kanolarıyla manevra yaparken topu 2 metre yüksekliğindeki kaleye atmaya çalışır.</p>
+          <div class="bilgi-satiri"><strong>Oyuncu Sayısı:</strong> 5'e 5 &nbsp;|&nbsp; <strong>Süre:</strong> 10'ar dakikalık 2 devre</div>
+        </div>
+        <div>
+          <button class="kural-btn" onclick="kuralAcKapat(this)">Kuralları İncele</button>
+          <div class="kurallar-kutu">
+            <strong>Temel Kurallar:</strong>
+            <ul>
+              <li>Top elle veya kürekle atılabilir ancak topu elinde tutan oyuncunun kanosu rakip tarafından itilebilir.</li>
+              <li>Kaleler su yüzeyinden 2 metre yukarıda asılı durur ve kaleci küreğiyle savunma yapar.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7. Korfbol -->
+      <article class="spor-karti" data-kategori="karma">
+        <div>
+          <span class="etiket">Karma Takım · Hollanda (1902)</span>
+          <h3>Korfbol</h3>
+          <p>Dünyada kadın ve erkeklerin aynı takımda eşit sayıda ve bir arada oynadığı tek resmi takım sporudur. Amaç 3.5 metre yüksekliğindeki sepete sayı atmaktır.</p>
+          <div class="bilgi-satiri"><strong>Oyuncu Sayısı:</strong> 8'e 8 (4 Kadın, 4 Erkek) &nbsp;|&nbsp; <strong>Kural:</strong> Top sürerek ilerlemek yasaktır</div>
+        </div>
+        <div>
+          <button class="kural-btn" onclick="kuralAcKapat(this)">Kuralları İncele</button>
+          <div class="kurallar-kutu">
+            <strong>Temel Kurallar:</strong>
+            <ul>
+              <li>Top eldeyken yürümek veya top sürmek yasaktır; oyun tamamen paslaşmaya dayalıdır.</li>
+              <li>Savunma yalnızca kendi cinsiyetindeki oyuncuya karşı yapılabilir.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 8. Hurling -->
+      <article class="spor-karti" data-kategori="geleneksel">
+        <div>
+          <span class="etiket">Geleneksel · İrlanda</span>
+          <h3>Hurling</h3>
+          <p>3000 yıllık geçmişiyle dünyanın en hızlı çim saha sporudur. Oyuncular "hurley" adı verilen ahşap sopalarla küçük deri topu (sliotar) kaleye gönderir.</p>
+          <div class="bilgi-satiri"><strong>Oyuncu Sayısı:</strong> 15'e 15 &nbsp;|&nbsp; <strong>Top Hızı:</strong> Saatte 150 km'yi aşabilir</div>
+        </div>
+        <div>
+          <button class="kural-btn" onclick="kuralAcKapat(this)">Kuralları İncele</button>
+          <div class="kurallar-kutu">
+            <strong>Temel Kurallar:</strong>
+            <ul>
+              <li>Top yerden elle alınamaz; ahşap sopa yardımıyla havaya kaldırılıp vurulur.</li>
+              <li>H şeklinde kalenin üst direğinin üzerinden geçirmek 1 puan, alt ağlara gol atmak 3 puandır.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <section id="hakkinda" class="hakkinda-kutu">
+      <h3>NİŞSPOR Hakkında</h3>
+      <p>NİŞSPOR, klasik spor dallarının dışında kalan geleneksel, su altı, akrobatik ve zihin odaklı spor kültürlerini tanıtmak amacıyla hazırlanmış bir web tasarım projesidir.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 NİŞSPOR | Bilinmeyen Sporlar Rehberi</p>
+  </footer>
+
+  <script>
+    function kuralAcKapat(buton) {
+      const kutu = buton.nextElementSibling;
+      if (kutu.style.display === 'block') {
+        kutu.style.display = 'none';
+        buton.textContent = 'Kuralları İncele';
+      } else {
+        kutu.style.display = 'block';
+        buton.textContent = 'Kapat';
+      }
+    }
+
+    function filtrele(kategori, tiklananButon) {
+      document.querySelectorAll('.filtre-btn').forEach(btn => btn.classList.remove('aktif'));
+      tiklananButon.classList.add('aktif');
+
+      document.querySelectorAll('.spor-karti').forEach(kart => {
+        if (kategori === 'hepsi' || kart.dataset.kategori === kategori) {
+          kart.style.display = 'flex';
+        } else {
+          kart.style.display = 'none';
+        }
+      });
+    }
+    <script>
+    function kuralAcKapat(buton) {
+      const kutu = buton.nextElementSibling;
+      if (kutu.style.display === 'block') {
+        kutu.style.display = 'none';
+        buton.textContent = 'Kuralları İncele';
+      } else {
+        kutu.style.display = 'block';
+        buton.textContent = 'Kapat';
+      }
+    }
+
+    function filtrele(kategori, tiklananButon) {
+      document.querySelectorAll('.filtre-btn').forEach(btn => btn.classList.remove('aktif'));
+      tiklananButon.classList.add('aktif');
+
+      document.querySelectorAll('.spor-karti').forEach(kart => {
+        if (kategori === 'hepsi' || kart.dataset.kategori === kategori) {
+          kart.style.display = 'flex';
+        } else {
+          kart.style.display = 'none';
+        }
+      });
+
+      // Düğmeye basınca doğrudan spor kartlarının olduğu bölüme kaydır
+      document.getElementById('spor-dallari').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+   
