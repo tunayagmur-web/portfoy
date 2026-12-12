@@ -1,67 +1,346 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kedi Cinsleri</title>
-    <style>
-        h1 {
-            color:red;
-            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-            text-align: center;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedi Cinsleri - Sevimli Kediler Dünyası</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
 
-        h2 {
-            color: bisque;
-            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-        }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fcf5f0;
+      color: #3e2723;
+      line-height: 1.6;
+      padding: 20px 15px 40px;
+    }
 
-        p {
-            color: blue;
-            font-size: 16px;
-            font-family: sans-serif;
-        }
-        a{
-            color: blueviolet;
-            text-decoration: none;
-        }
-    </style>
+    .cerceve {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .banner {
+      background: linear-gradient(135deg, #b85c38 0%, #e07a5f 60%, #f4a261 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 36px 20px;
+      border-radius: 14px;
+      border: 2px solid #8c4327;
+      box-shadow: 0 8px 20px rgba(184, 92, 56, 0.15);
+    }
+
+    .rozet {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .banner h1 {
+      font-size: 30px;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+
+    .banner p {
+      font-size: 14px;
+      color: #ffecd1;
+    }
+
+    .nav-menu {
+      background-color: #ffffff;
+      border: 2px solid #b85c38;
+      border-radius: 10px;
+      margin-top: 14px;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(184, 92, 56, 0.08);
+    }
+
+    .nav-menu a {
+      text-decoration: none;
+      color: #3e2723;
+      font-weight: bold;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background-color: #fdf2ec;
+      border: 1px solid #e6c6b8;
+      transition: 0.2s ease;
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a.aktif {
+      background-color: #b85c38;
+      color: #ffffff;
+      border-color: #8c4327;
+    }
+
+    .bolum-kutu {
+      background-color: #ffffff;
+      border: 1px solid #d9b6a7;
+      border-radius: 14px;
+      padding: 24px;
+      margin-top: 20px;
+      box-shadow: 0 4px 15px rgba(184, 92, 56, 0.06);
+    }
+
+    .baslik-kedi {
+      font-size: 24px;
+      color: #b85c38;
+      margin-bottom: 18px;
+      border-bottom: 2px solid #f4a261;
+      padding-bottom: 6px;
+    }
+
+    .cins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .cins-kart {
+      background-color: #fffaf7;
+      border: 1px solid #ebd1c5;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(184, 92, 56, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cins-gorsel {
+      width: 100%;
+      height: 190px;
+      background-color: #fdf2ec;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      overflow: hidden;
+    }
+
+    .cins-gorsel img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .cins-icerik {
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cins-icerik h3 {
+      color: #b85c38;
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .cins-icerik p {
+      font-size: 13.5px;
+      color: #5c4137;
+      margin-bottom: 12px;
+    }
+
+    .ozellik-etiket {
+      align-self: flex-start;
+      display: inline-block;
+      background-color: #fdf2ec;
+      color: #8c4327;
+      border: 1px solid #e6c6b8;
+      font-size: 11.5px;
+      font-weight: bold;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .alt-bilgi {
+      margin-top: 25px;
+      text-align: center;
+      font-size: 12px;
+      color: #8c7368;
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <h1> Popüler Kedi Cinsleri</h1>
-        <nav>
-             <a href="index.html">Ana Sayfa</a><br>
-            <a href="cinsler.html">Kedi Cinsleri</a><br>
-            <a href="bakim.html">Kedi Bakımı</a><br>
-            <a href="iletisim.html">Iletisim</a><br>
-           
-        </nav>
+
+  <div class="cerceve">
+
+    <header class="banner">
+      <div class="rozet">🐈 10 Farklı Irk &amp; Karakter</div>
+      <h1>Kedi Cinsleri</h1>
+      <p>En bilinen ve en sevilen 10 kedi cinsini, özelliklerini ve görünümlerini incele.</p>
     </header>
 
-    <main>
-        <h2> En Bilinen Kedi Irkları</h2>
-        <p>Dünyada ve ülkemizde en çok sevilen bazı kedi cinsleri şunlardır:</p>
-        <ul>
-            <li>
-                <img src="tekir.jpg" alt="Tekir Kedi" width="160"><br>
-                <strong>Tekir:</strong> Ülkemizin sokaklarında en sık gördüğümüz,zeki ve hareketli kedilerdir.
-            </li>
-            <li>
-                <img src="british.jpg" alt="British Shorthair" width="160"><br>
-                <strong>British Shorthair:</strong> Top gibi yuvarlak yüzü ve kalın,gri tüyleriyle bilinen sakin bir ırktır.
-            </li>
-            <li>
-                <img src="van.jpg" alt="Van Kedisi" width="160"><br>
-                <strong>Van Kedisi:</strong> Farklı renklerdeki gözleri (biri mavi,biri kehribar) ve suya olan düşkünlüğü ile ünlüdür.
-            </li>
-            <li>
-                <img src="ankara.jpg" alt="Ankara Kedisi" width="160"><br>
-                <strong>Ankara Kedisi:</strong> İpeksi, uzun beyaz tüyleri ve zarif duruşuyla bilinen, ülkemizin en köklü kedi ırklarından biridir.
-            </li>
-        </ul>
-            <p>Daha fazla bilgi için <a href="https://tr.wikipedia.org/wiki/Kedi" target="_blank">Wikipedia Kedi Sayfası</a>'nı inceleyebilirsiniz.</p>
-    </main> 
+    <nav class="nav-menu">
+      <a href="index.html">🏠 Ana Sayfa</a>
+      <a href="cinsler.html" class="aktif">🐈 Kedi Cinsleri</a>
+      <a href="bakim.html">❤️ Kedi Bakımı</a>
+      <a href="iletisim.html">✉️ İletişim</a>
+    </nav>
+
+    <main class="bolum-kutu">
+      <h2 class="baslik-kedi">🐾 10 Popüler Kedi Cinsi</h2>
+
+      <div class="cins-grid">
+        <article class="cins-kart">
+          <div class="cins-gorsel">
+            <img src="british.jpg" alt="British Shorthair" onerror="this.src='https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=600';">
+          </div>
+          <div class="cins-icerik">
+            <div>
+              <h3>1. British Shorthair</h3>
+              <p>Sakin yapısı, yuvarlak yanakları ve peluş gibi yoğun tüyleriyle ev yaşamına kolay uyum sağlar.</p>
+            </div>
+            <span class="ozellik-etiket">Sakin &amp; Uyumlu</span>
+          </div>
+        </article>
+
+        <article class="cins-kart">
+          <div class="cins-gorsel">
+            <img src="tekir.jpg" alt="Tekir Kedi" onerror="this.src='https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=600';">
+          </div>
+          <div class="cins-icerik">
+            <div>
+              <h3>2. Tekir</h3>
+              <p>Alnındaki karakteristik çizgileri, meraklı ruhu ve enerjik oyunlarıyla en sevilen klasik türlerdendir.</p>
+            </div>
+            <span class="ozellik-etiket">Oyuncu &amp; Zeki</span>
+          </div>
+        </article>
+
+        <article class="cins-kart">
+          <div class="cins-gorsel">
+            <img src="scottish.jpg" alt="Scottish Fold" onerror="this.src='https://images.unsplash.com/photo-1592194996308-7b43878e84a6?w=600';">
+          </div>
+          <div class="cins-icerik">
+            <div>
+              <h3>3. Scottish Fold</h3>
+              <p>Öne katlanan kulakları, yumuşak mırlaması ve sevecen tavırlarıyla sıcak bir aile dostudur.</p>
+            </div>
+            <span class="ozellik-etiket">Nazik &amp; Sevecen</span>
+          </div>
+        </article>
+
+        <article class="cins-kart">
+          <div class="cins-gorsel">
+            <img src="van.jpg" alt="Van Kedisi" onerror="this.src='https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=600';">
+          </div>
+          <div class="cins-icerik">
+            <div>
+              <h3>4. Van Kedisi</h3>
+              <p>İpeksi beyaz tüyleri, kulak ve kuyruk bölgesindeki desenleri ve canlı enerjisiyle tanınan özel bir ırktır.</p>
+            </div>
+            <span class="ozellik-etiket">Canlı &amp; Özgür Ruhlu</span>
+          </div>
+        </article>
+
+        <article class="cins-kart">
+          <div class="cins-gorsel">
+            <img src="ankara.jpg" alt="Ankara Kedisi" onerror="this.src='https://images.unsplash.com/photo-1533738363-b7f9aef128ce?w=600';">
+          </div>
+          <div class="cins-icerik">
+            <div>
+              <h3>5. Ankara Kedisi</h3>
+              <p>Zarif yapısı, ince uzun hatları ve parlak tüyleriyle hem şık hem de sahibine bağlı bir türdür.</p>
+            </div>
+            <span class="ozellik-etiket">Zarif &amp; Sadık</span>
+          </div>
+        </article>
+
+        <article class="cins-kart">
+          <div class="cins-gorsel">
+            <img src="maine-coon.jpg" alt="Maine Coon" onerror="this.src='https://images.unsplash.com/photo-1543852786-1cf6624b9987?w=600';">
+          </div>
+          <div class="cins-icerik">
+            <div>
+              <h3>6. Maine Coon</h3>
+              <p>İri cüssesi, püsküllü kulak uçları ve "nazik dev" olarak bilinen dost canlısı karakteriyle öne çıkar.</p>
+            </div>
+            <span class="ozellik-etiket">Nazik Dev &amp; Sosyal</span>
+          </div>
+        </article>
+
+        <article class="cins-kart">
+          <div class="cins-gorsel">
+            <img src="ragdoll.jpg" alt="Ragdoll" onerror="this.src='https://images.unsplash.com/photo-1495360010541-f48722b34f7d?w=600';">
+          </div>
+          <div class="cins-icerik">
+            <div>
+              <h3>7. Ragdoll</h3>
+              <p>Kucakta gevşeyen rahat tavırları, mavi gözleri ve sakin doğasıyla huzurlu bir ev arkadaşıdır.</p>
+            </div>
+            <span class="ozellik-etiket">Sakin &amp; Kucak Dostu</span>
+          </div>
+        </article>
+
+        <article class="cins-kart">
+          <div class="cins-gorsel">
+            <img src="siam.jpg" alt="Siyam Kedisi" onerror="this.src='https://images.unsplash.com/photo-1513360371669-4adf3dd7dff8?w=600';">
+          </div>
+          <div class="cins-icerik">
+            <div>
+              <h3>8. Siyam Kedisi</h3>
+              <p>Koyu uçlu kürkü, dikkat çekici gözleri, yüksek zekâsı ve iletişime açık yapısıyla bilinir.</p>
+            </div>
+            <span class="ozellik-etiket">Konuşkan &amp; Meraklı</span>
+          </div>
+        </article>
+
+        <article class="cins-kart">
+          <div class="cins-gorsel">
+            <img src="iran.jpg" alt="İran Kedisi" onerror="this.src='https://images.unsplash.com/photo-1574158622682-e40e69881006?w=600';">
+          </div>
+          <div class="cins-icerik">
+            <div>
+              <h3>9. İran Kedisi (Persian)</h3>
+              <p>Uzun ve gür kürkü, dingin mizacı ve sessiz ev ortamlarını seven yapısıyla tam bir klasik ırktır.</p>
+            </div>
+            <span class="ozellik-etiket">Dingin &amp; Gür Tüylü</span>
+          </div>
+        </article>
+
+        <article class="cins-kart">
+          <div class="cins-gorsel">
+            <img src="bengal.jpg" alt="Bengal Kedisi" onerror="this.src='https://images.unsplash.com/photo-1596854407944-bf87f6fdd49e?w=600';">
+          </div>
+          <div class="cins-icerik">
+            <div>
+              <h3>10. Bengal Kedisi</h3>
+              <p>Benekli ve mermer desenli kürkü, çevikliği ve yüksek oyun enerjisiyle hareketli bir türdür.</p>
+            </div>
+            <span class="ozellik-etiket">Çevik &amp; Enerjik</span>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="alt-bilgi">
+      © 2026 Sevimli Kediler Dünyası &bull; Portfolyo Projesi
+    </footer>
+
+  </div>
 
 </body>
 </html>
