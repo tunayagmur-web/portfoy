@@ -1,46 +1,236 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ana Sayfa</title>
-    <style>
-        h1 {
-            color:red;
-            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-            text-align: center;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sevimli Kediler Dünyası</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
 
-        h2 {
-            color: bisque;
-            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-        }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fcf5f0;
+      color: #3e2723;
+      line-height: 1.6;
+      padding: 20px 15px 40px;
+    }
 
-        p {
-            color: blue;
-            font-size: 16px;
-            font-family: sans-serif;
-        }
-        a{
-            color: blueviolet;
-            text-decoration: none;
-        }
-    </style>
+    .cerceve {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* 1. SEVİMLİ BANNER */
+    .banner {
+      background: linear-gradient(135deg, #b85c38 0%, #e07a5f 60%, #f4a261 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 40px 20px;
+      border-radius: 14px;
+      border: 2px solid #8c4327;
+      box-shadow: 0 8px 20px rgba(184, 92, 56, 0.15);
+      position: relative;
+    }
+
+    .rozet {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .banner h1 {
+      font-size: 32px;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+
+    .banner p {
+      font-size: 14px;
+      color: #ffecd1;
+    }
+
+    /* 2. YATAY NAVİGASYON MENÜSÜ */
+    .nav-menu {
+      background-color: #ffffff;
+      border: 2px solid #b85c38;
+      border-radius: 10px;
+      margin-top: 14px;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(184, 92, 56, 0.08);
+    }
+
+    .nav-menu a {
+      text-decoration: none;
+      color: #3e2723;
+      font-weight: bold;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background-color: #fdf2ec;
+      border: 1px solid #e6c6b8;
+      transition: 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a.aktif {
+      background-color: #b85c38;
+      color: #ffffff;
+      border-color: #8c4327;
+    }
+
+    /* 3. ANA İÇERİK KARTI */
+    .ana-kart {
+      background-color: #ffffff;
+      border: 1px solid #d9b6a7;
+      border-radius: 14px;
+      padding: 24px;
+      margin-top: 20px;
+      box-shadow: 0 4px 15px rgba(184, 92, 56, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .icerik-sol {
+      flex: 1.2 1 340px;
+    }
+
+    .icerik-sag {
+      flex: 1 1 260px;
+      text-align: center;
+    }
+
+    .icerik-sag img {
+      width: 100%;
+      max-width: 280px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 3px solid #f4a261;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .baslik-kedi {
+      font-size: 24px;
+      color: #b85c38;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 2px solid #f4a261;
+      padding-bottom: 6px;
+    }
+
+    .giris-metni {
+      font-size: 15px;
+      color: #5c4137;
+      margin-bottom: 16px;
+    }
+
+    /* HAÇİKO DESTEK KUTUSU */
+    .destek-kutu {
+      background-color: #fff6f0;
+      border-left: 4px solid #e07a5f;
+      border-top: 1px solid #f5ded3;
+      border-right: 1px solid #f5ded3;
+      border-bottom: 1px solid #f5ded3;
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: #3e2723;
+    }
+
+    .destek-kutu strong {
+      color: #b85c38;
+    }
+
+    .destek-btn {
+      display: inline-block;
+      margin-top: 10px;
+      background-color: #e07a5f;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: 0.2s;
+    }
+
+    .destek-btn:hover {
+      background-color: #b85c38;
+    }
+
+    /* ALT BİLGİ */
+    .alt-bilgi {
+      margin-top: 25px;
+      text-align: center;
+      font-size: 12px;
+      color: #8c7368;
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <h1> Sevimli Kediler Dünyasına Hoş Geldiniz</h1>
-        <nav>
-            <a href="index.html">Ana Sayfa</a><br>
-            <a href="cinsler.html">Kedi Cinsleri</a><br>
-            <a href="bakim.html">Kedi Bakımı</a><br>
-            <a href="iletisim.html">Iletisim</a><br>
-        </nav>
+
+  <div class="cerceve">
+
+    <!-- 1. BANNER -->
+    <header class="banner">
+      <div class="rozet">🐾 Sevimli Dostlarımızın Dünyası</div>
+      <h1>Sevimli Kediler Dünyasına Hoş Geldiniz</h1>
+      <p>Kediler hakkında her şey: Cinsleri, bakımları ve sevimli dünyaları.</p>
     </header>
-    <main>
-        <h2>Ana Sayfa</h2>
-        <p>Bu web sitesi sevimli dostlarımız kediler hakkında bilgi edinmemiz için hazırlanmıştır</p>
-        <p>Sokaktaki sevimli dostlarımızz destek olmak için <a href="https://www.haciko.org.tr" target=_blank">HAÇİKO Derneği</a>'ni ziyaret edebilirsiniz.</p>
+
+    <!-- 2. NAVİGASYON -->
+    <nav class="nav-menu">
+      <a href="index.html" class="aktif">🏠 Ana Sayfa</a>
+      <a href="cinsler.html">🐈 Kedi Cinsleri</a>
+      <a href="bakim.html">❤️ Kedi Bakımı</a>
+      <a href="iletisim.html">✉️ İletişim</a>
+    </nav>
+
+    <!-- 3. ANA KART -->
+    <main class="ana-kart">
+      <div class="icerik-sol">
+        <h2 class="baslik-kedi">🐾 Ana Sayfa</h2>
+        <p class="giris-metni">Bu web sitesi sevimli dostlarımız kediler hakkında bilgi edinmeniz için hazırlanmıştır.</p>
+        
+        <div class="destek-kutu">
+          Sokaktaki sevimli dostlarımıza destek olmak için <strong>HAÇİKO Derneği</strong>'ni ziyaret edebilirsiniz.
+          <br>
+          <a href="https://haciko.org.tr" target="_blank" class="destek-btn">HAÇİKO'yu Ziyaret Et ❤️</a>
+        </div>
+      </div>
+      
+      <div class="icerik-sag">
+        <img src="kedi-kapak.jpg" alt="Sevimli Kedi" onerror="this.src='https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=500';">
+      </div>
     </main>
+
+    <footer class="alt-bilgi">
+      © 2026 Sevimli Kediler Dünyası &bull; Portfolyo Projesi
+    </footer>
+
+  </div>
+
 </body>
 </html>
