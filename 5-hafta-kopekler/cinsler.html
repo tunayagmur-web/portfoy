@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Köpek Cinsleri - Köpek Dünyası</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fcf5f0;
+      color: #3e2723;
+      line-height: 1.6;
+      padding: 20px 15px 40px;
+    }
+
+    .cerceve {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .banner {
+      background: linear-gradient(135deg, #b85c38 0%, #e07a5f 60%, #f4a261 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 36px 20px;
+      border-radius: 14px;
+      border: 2px solid #8c4327;
+      box-shadow: 0 8px 20px rgba(184, 92, 56, 0.15);
+    }
+
+    .rozet {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .banner h1 {
+      font-size: 30px;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+
+    .banner p {
+      font-size: 14px;
+      color: #ffecd1;
+    }
+
+    .nav-menu {
+      background-color: #ffffff;
+      border: 2px solid #b85c38;
+      border-radius: 10px;
+      margin-top: 14px;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(184, 92, 56, 0.08);
+    }
+
+    .nav-menu a {
+      text-decoration: none;
+      color: #3e2723;
+      font-weight: bold;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background-color: #fdf2ec;
+      border: 1px solid #e6c6b8;
+      transition: 0.2s ease;
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a.aktif {
+      background-color: #b85c38;
+      color: #ffffff;
+      border-color: #8c4327;
+    }
+
+    .bolum-kutu {
+      background-color: #ffffff;
+      border: 1px solid #d9b6a7;
+      border-radius: 14px;
+      padding: 24px;
+      margin-top: 20px;
+      box-shadow: 0 4px 15px rgba(184, 92, 56, 0.06);
+    }
+
+    .baslik-kopek {
+      font-size: 24px;
+      color: #b85c38;
+      margin-bottom: 18px;
+      border-bottom: 2px solid #f4a261;
+      padding-bottom: 6px;
+    }
+
+    .cins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .cins-kart {
+      background-color: #fffaf7;
+      border: 1px solid #ebd1c5;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(184, 92, 56, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cins-gorsel {
+      width: 100%;
+      height: 190px;
+      background-color: #fdf2ec;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      overflow: hidden;
+    }
+
+    .cins-gorsel img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .cins-icerik {
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cins-icerik h3 {
+      color: #b85c38;
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .cins-icerik p {
+      font-size: 13.5px;
+      color: #5c4137;
+      margin-bottom: 12px;
+    }
+
+    .ozellik-etiket {
+      align-self: flex-start;
+      display: inline-block;
+      background-color: #fdf2ec;
+      color: #8c4327;
+      border: 1px solid #e6c6b8;
+      font-size: 11.5px;
+      font-weight: bold;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .alt-bilgi {
+      margin-top: 25px;
+      text-align: center;
+      font-size: 12px;
+      color: #8c7368;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cerceve">
+
+    <header class="banner">
+      <div class="rozet">🐕 10 Farklı Irk &amp; Karakter</div>
+      <h1>Popüler Köpek Cinsleri</h1>
+      <p>En çok bilinen ve sevilen bazı köpek türleri ve özellikleri.</p>
+    </header>
+
+    <nav class="nav-menu">
+      <a href="index.html">🏠 Ana Sayfa</a>
+      <a href="cinsler.html" class="aktif">🐕 Köpek Cinsleri</a>
+      <a href="bakim.html" class="aktif">❤️ Köpek Bakımı</a>
+       <a href="test.html">🐾 Sahiplenme Testi</a>
+      <a href="iletisim.html">✉️ İletişim</a>
+    </nav>
+
+    <main class="bolum-kutu">
+      <h2 class="baslik-kopek">🐾 10 Popüler Köpek Cinsi</h2>
+
+      <div class="cins-grid">
+        <article class="cins-kart">
+          <div class="cins-gorsel">
+            <img src="golden.jpg" alt="Golden Retriever" onerror="this.src='https://images.unsplash.com/photo-1552053831-71594a27632d?w=600';">
+          </div>
+          <div class="cins-icerik">
+            <div>
+              <h3>1. Golden Retriever</h3>
+              <p>Dost canlısı yapısı, yüksek zekâsı ve sevecen halleriyle tanınır. Çocuklarla son derece iyi anlaşır ve oldukça oyuncudur.</p>
+            </div>
+            <span class="ozellik-etiket">Dost Canlısı &amp; Oyuncu</span>
+          </div>
+        </article>
+
+        <article class="cins-kart">
+          <div class="cins-gorsel">
+            <img src="alman-kurdu.jpg" alt="Alman Kurdu" onerror="this.src='https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?w=600';">
+          </div>
+          <div class="cins-icerik">
+            <div>
+              <h3>2. Alman Kurdu</h3>
+              <p>Alman Çoban Köpeği olarak da bilinen bu ırk, oldukça sadık, koruyucu ve zekidir. Eğitimi kolaydır ve çalışma yetenekleri gelişmiştir.</p>
+            </div>
+            <span class="ozellik-etiket">Sadık &amp; Koruyucu</span>
+          </div>
+        </article>
+
+        <article class="cins-kart">
+          <div class="cins-gorsel">
+            <img src="pug.jpg" alt="Pug" onerror="this.src='https://images.unsplash.com/photo-1517849845537-4d257902454a?w=600';">
+          </div>
+          <div class="cins-icerik">
+            <div>
+              <h3>3. Pug</h3>
+              <p>Küçük boyutları, kırışık yüzü ve sevimli halleriyle bilinen Pug cinsi ev yaşamı için çok uygundur. Neşeli ve cana yakındır.</p>
+            </div>
+            <span class="ozellik-etiket">Neşeli &amp; Ev Dostu</span>
+          </div>
+        </article>
+
+        <article class="cins-kart">
+          <div class="cins-gorsel">
+            <img src="husky.jpg" alt="Sibirya Kurdu (Husky)" onerror="this.src='https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?w=600';">
+          </div>
+          <div class="cins-icerik">
+            <div>
+              <h3>4. Sibirya Kurdu (Husky)</h3>
+              <p>Çarpıcı gözleri, kurt benzeri görünümü ve enerjik yapısıyla bilinir. Hareketli, dayanıklı ve oyuncu bir köpektir.</p>
+            </div>
+            <span class="ozellik-etiket">Enerjik &amp; Dayanıklı</span>
+          </div>
+        </article>
+
+        <article class="cins-kart">
+          <div class="cins-gorsel">
+            <img src="kangal.jpg" alt="Kangal" onerror="this.src='https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=600';">
+          </div>
+          <div class="cins-icerik">
+            <div>
+              <h3>5. Kangal</h3>
+              <p>Sadakati, koruma içgüdüsü ve iri yapısıyla tanınır. Cesur, akıllı ve ailesine karşı son derece sevecen bir türdür.</p>
+            </div>
+            <span class="ozellik-etiket">Cesur &amp; Sadık</span>
+          </div>
+        </article>
+
+        <article class="cins-kart">
+          <div class="cins-gorsel">
+            <img src="labrador.jpg" alt="Labrador Retriever" onerror="this.src='https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600';">
+          </div>
+          <div class="cins-icerik">
+            <div>
+              <h3>6. Labrador Retriever</h3>
+              <p>Sıcakkanlı, uyumlu ve öğrenmeye hevesli yapısıyla hem aile ortamlarında hem de aktif yürüyüşlerde harika bir yol arkadaşıdır.</p>
+            </div>
+            <span class="ozellik-etiket">Uyumlu &amp; Aktif</span>
+          </div>
+        </article>
+
+        <article class="cins-kart">
+          <div class="cins-gorsel">
+            <img src="beagle.jpg" alt="Beagle" onerror="this.src='https://images.unsplash.com/photo-1505628346881-b72b27e84530?w=600';">
+          </div>
+          <div class="cins-icerik">
+            <div>
+              <h3>7. Beagle</h3>
+              <p>Güçlü koku alma duyusu, canlı mizacı ve meraklı tavırlarıyla neşeli, sosyal ve keşfetmeyi seven bir köpek ırkıdır.</p>
+            </div>
+            <span class="ozellik-etiket">Meraklı &amp; Sosyal</span>
+          </div>
+        </article>
+
+        <article class="cins-kart">
+          <div class="cins-gorsel">
+            <img src="french-bulldog.jpg" alt="French Bulldog" onerror="this.src='https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=600';">
+          </div>
+          <div class="cins-icerik">
+            <div>
+              <h3>8. French Bulldog</h3>
+              <p>Yarasa kulakları, kompakt yapısı ve sakin ama sevecen karakteriyle apartman yaşamına rahatlıkla ayak uydurur.</p>
+            </div>
+            <span class="ozellik-etiket">Sakin &amp; Sevecen</span>
+          </div>
+        </article>
+
+        <article class="cins-kart">
+          <div class="cins-gorsel">
+            <img src="border-collie.jpg" alt="Border Collie" onerror="this.src='https://images.unsplash.com/photo-1503256207526-0d5d80fa2f47?w=600';">
+          </div>
+          <div class="cins-icerik">
+            <div>
+              <h3>9. Border Collie</h3>
+              <p>Yüksek zekâsı, çabuk öğrenmesi ve çevikliğiyle eğitim oyunlarına ve açık alan aktivitelerine bayılan enerjik bir ırktır.</p>
+            </div>
+            <span class="ozellik-etiket">Çok Zeki &amp; Çevik</span>
+          </div>
+        </article>
+
+        <article class="cins-kart">
+          <div class="cins-gorsel">
+            <img src="cavalier.jpg" alt="Cavalier King Charles" onerror="this.src='https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?w=600';">
+          </div>
+          <div class="cins-icerik">
+            <div>
+              <h3>10. Cavalier King Charles</h3>
+              <p>Kibar tavırları, yumuşak tüyleri ve insanlarla yakın bağ kuran sıcakkanlı yapısıyla huzurlu bir aile dostudur.</p>
+            </div>
+            <span class="ozellik-etiket">Kibar &amp; Sıcakkanlı</span>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="alt-bilgi">
+      © 2026 Köpek Dünyası &bull; Portfolyo Projesi
+    </footer>
+
+  </div>
+<script>
+    const aktifDosya = window.location.pathname.split("/").pop() || "index.html";
+    document.querySelectorAll(".nav-menu a").forEach((link) => {
+      link.classList.remove("aktif");
+      if (link.getAttribute("href") === aktifDosya) {
+        link.classList.add("aktif");
+      }
+    });
+  </script>
+</body>
+</html>

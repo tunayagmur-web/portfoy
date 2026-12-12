@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sahiplenme Testi - Köpek Dünyası</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fcf5f0;
+      color: #3e2723;
+      line-height: 1.6;
+      padding: 20px 15px 40px;
+    }
+
+    .cerceve {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .banner {
+      background: linear-gradient(135deg, #b85c38 0%, #e07a5f 60%, #f4a261 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 36px 20px;
+      border-radius: 14px;
+      border: 2px solid #8c4327;
+      box-shadow: 0 8px 20px rgba(184, 92, 56, 0.15);
+    }
+
+    .rozet {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .banner h1 {
+      font-size: 30px;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+
+    .banner p {
+      font-size: 14px;
+      color: #ffecd1;
+    }
+
+    .nav-menu {
+      background-color: #ffffff;
+      border: 2px solid #b85c38;
+      border-radius: 10px;
+      margin-top: 14px;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(184, 92, 56, 0.08);
+    }
+
+    .nav-menu a {
+      text-decoration: none;
+      color: #3e2723;
+      font-weight: bold;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background-color: #fdf2ec;
+      border: 1px solid #e6c6b8;
+      transition: 0.2s ease;
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a.aktif {
+      background-color: #b85c38;
+      color: #ffffff;
+      border-color: #8c4327;
+    }
+
+    .bolum-kutu {
+      background-color: #ffffff;
+      border: 1px solid #d9b6a7;
+      border-radius: 14px;
+      padding: 24px;
+      margin-top: 20px;
+      box-shadow: 0 4px 15px rgba(184, 92, 56, 0.06);
+    }
+
+    .baslik-kopek {
+      font-size: 24px;
+      color: #b85c38;
+      margin-bottom: 18px;
+      border-bottom: 2px solid #f4a261;
+      padding-bottom: 6px;
+    }
+
+    .soru-kart {
+      background-color: #fffaf7;
+      border: 1px solid #ebd1c5;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .soru-kart p {
+      font-weight: bold;
+      color: #3e2723;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .secenek-label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      color: #5c4137;
+      cursor: pointer;
+    }
+
+    .secenek-label input {
+      margin-right: 8px;
+    }
+
+    .test-btn {
+      background-color: #b85c38;
+      color: #ffffff;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .test-btn:hover {
+      background-color: #8c4327;
+    }
+
+    .sonuc-kutu {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 10px;
+      background-color: #fdf2ec;
+      border-left: 4px solid #b85c38;
+      color: #3e2723;
+      font-size: 14.5px;
+      display: none;
+    }
+
+    .alt-bilgi {
+      margin-top: 25px;
+      text-align: center;
+      font-size: 12px;
+      color: #8c7368;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cerceve">
+
+    <header class="banner">
+      <div class="rozet">🐾 Kendine En Uygun Dostu Keşfet</div>
+      <h1>Köpek Sahiplenme Testi</h1>
+      <p>Yaşam tarzına ve ayırabileceğin zamana göre kısa bir uyumluluk testi yap.</p>
+    </header>
+
+    <nav class="nav-menu">
+      <a href="index.html">🏠 Ana Sayfa</a>
+      <a href="cinsler.html">🐕 Köpek Cinsleri</a>
+      <a href="bakim.html">❤️ Köpek Bakımı</a>
+      <a href="test.html" class="aktif">🐾 Sahiplenme Testi</a>
+      <a href="iletisim.html">✉️ İletişim</a>
+    </nav>
+
+    <main class="bolum-kutu">
+      <h2 class="baslik-kopek">🐾 Sahiplenme Uygunluk Testi</h2>
+
+      <form id="sahiplenmeFormu">
+        <div class="soru-kart">
+          <p>1. Gün içinde yürüyüş ve oyun için ne kadar zaman ayırabilirsin?</p>
+          <label class="secenek-label"><input type="radio" name="s1" value="1" required> Günde 20-30 dakikalık kısa yürüyüşler</label>
+          <label class="secenek-label"><input type="radio" name="s1" value="2"> Günde 45-60 dakika düzenli yürüyüş ve oyun</label>
+          <label class="secenek-label"><input type="radio" name="s1" value="3"> Günde 1.5 saatten fazla aktif koşu, yürüyüş ve eğitim</label>
+        </div>
+
+        <div class="soru-kart">
+          <p>2. Yaşadığın ortam nasıl?</p>
+          <label class="secenek-label"><input type="radio" name="s2" value="1" required> Apartman dairesi, daha sakin bir ortam</label>
+          <label class="secenek-label"><input type="radio" name="s2" value="2"> Apartman dairesi veya küçük balkonlu ev</label>
+          <label class="secenek-label"><input type="radio" name="s2" value="3"> Geniş ev, bahçe veya yakında park/açık alan</label>
+        </div>
+
+        <div class="soru-kart">
+          <p>3. Beklediğin köpek karakteri hangisine daha yakın?</p>
+          <label class="secenek-label"><input type="radio" name="s3" value="1" required> Sakin, kucak dostu ve ev içi uyumlu</label>
+          <label class="secenek-label"><input type="radio" name="s3" value="2"> Neşeli, sosyal ve aileyle vakit geçirmeyi seven</label>
+          <label class="secenek-label"><input type="radio" name="s3" value="3"> Yüksek enerjili, çevik ve eğitim/aktivite odaklı</label>
+        </div>
+
+        <button type="submit" class="test-btn">Sonucu Gör</button>
+      </form>
+
+      <div id="testSonucu" class="sonuc-kutu" aria-live="polite"></div>
+    </main>
+
+    <footer class="alt-bilgi">
+      © 2026 Köpek Dünyası &bull; Portfolyo Projesi
+    </footer>
+
+  </div>
+
+  <script>
+    document.getElementById("sahiplenmeFormu").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const s1 = Number(document.querySelector('input[name="s1"]:checked').value);
+      const s2 = Number(document.querySelector('input[name="s2"]:checked').value);
+      const s3 = Number(document.querySelector('input[name="s3"]:checked').value);
+      const toplam = s1 + s2 + s3;
+      const sonucKutu = document.getElementById("testSonucu");
+
+      let baslik = "";
+      let aciklama = "";
+
+      if (toplam <= 4) {
+        baslik = "Önerilen Profil: Sakin ve Ev Uyumlu Dostlar";
+        aciklama = "Yaşam tarzına Pug veya French Bulldog gibi daha sakin, apartman ortamına uyumlu ve kısa yürüyüşlerle mutlu olabilen ırklar uygun olabilir.";
+      } else if (toplam <= 7) {
+        baslik = "Önerilen Profil: Sosyal ve Dengeli Aile Dostları";
+        aciklama = "Günlük düzenli yürüyüş ve ilgiyle Golden Retriever, Labrador Retriever, Beagle veya Cavalier King Charles gibi uyumlu ve sevecen ırklarla harika bir uyum yakalayabilirsin.";
+      } else {
+        baslik = "Önerilen Profil: Yüksek Enerjili ve Aktif Dostlar";
+        aciklama = "Bol hareket, eğitim ve açık alan aktiviteleri ayırabileceğin için Sibirya Kurdu (Husky), Alman Kurdu, Kangal veya Border Collie gibi enerjik ve zeki ırklar seninle iyi anlaşabilir.";
+      }
+
+      sonucKutu.innerHTML = "<strong>" + baslik + "</strong><br><p style='margin-top:6px;'>" + aciklama + "</p>";
+      sonucKutu.style.display = "block";
+    });
+  </script>
+
+</body>
+</html>
