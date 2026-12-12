@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="tr" translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TATLI ATÖLYESİ | El Yapımı Butik Tatlılar</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f6e3da;
+      color: #2b1812;
+      line-height: 1.6;
+      padding: 20px 15px 45px;
+    }
+
+    .cerceve {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    /* 1. BANNER */
+    .banner {
+      background: linear-gradient(135deg, #3b1c13 0%, #7d3f2b 55%, #c27846 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 46px 22px;
+      border-radius: 14px;
+      border: 2px solid #3b1c13;
+      box-shadow: 0 10px 24px rgba(59, 28, 19, 0.18);
+    }
+
+    .rozet {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 5px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+    .banner h1 {
+      font-size: 36px;
+      letter-spacing: 3px;
+      margin-bottom: 8px;
+    }
+
+    .banner p {
+      font-size: 14px;
+      color: #fde9dc;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* 2. YATAY MENÜ */
+    .menu {
+      background-color: #ffffff;
+      border: 2px solid #3b1c13;
+      border-radius: 10px;
+      margin-top: 14px;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: sticky;
+      top: 8px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .menu-sol {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .menu a {
+      text-decoration: none;
+      color: #3b1c13;
+      font-weight: bold;
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background-color: #fdf2ec;
+      border: 1px solid #e6c6b8;
+      transition: 0.2s;
+    }
+
+    .menu a:hover {
+      background-color: #3b1c13;
+      color: #ffffff;
+    }
+
+    .fav-rozet {
+      background-color: #fff3eb;
+      border: 1px solid #c27846;
+      color: #3b1c13;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    /* 3. ÖZELLİK ŞERİDİ */
+    .ozellikler {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 16px;
+    }
+
+    .ozellik-kart {
+      flex: 1 1 280px;
+      background-color: #ffffff;
+      border: 1px solid #d9b6a7;
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ozellik-ikon {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background-color: #faece4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 23px;
+      flex-shrink: 0;
+    }
+
+    .ozellik-kart h4 {
+      font-size: 14px;
+      color: #3b1c13;
+    }
+
+    .ozellik-kart p {
+      font-size: 12px;
+      color: #695149;
+    }
+
+    /* BÖLÜM BAŞLIKLARI */
+    .bolum {
+      margin-top: 34px;
+    }
+
+    .bolum-baslik {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .bolum-baslik h2 {
+      font-size: 25px;
+      color: #3b1c13;
+      margin-bottom: 4px;
+    }
+
+    .bolum-baslik p {
+      font-size: 13px;
+      color: #695149;
+    }
+
+    .cizgi {
+      width: 60px;
+      height: 3px;
+      background-color: #c27846;
+      margin: 8px auto 0;
+      border-radius: 2px;
+    }
+
+    /* FİLTRE VE ARAMA */
+    .filtre-bar {
+      background-color: #ffffff;
+      border: 1px solid #d9b6a7;
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filtre-butonlar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filtre-btn {
+      padding: 6px 14px;
+      border-radius: 18px;
+      border: 1px solid #7d3f2b;
+      background-color: #ffffff;
+      color: #3b1c13;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .filtre-btn.aktif,
+    .filtre-btn:hover {
+      background-color: #3b1c13;
+      color: #ffffff;
+    }
+
+    .arama-input {
+      padding: 7px 14px;
+      border-radius: 18px;
+      border: 1px solid #c9a393;
+      font-size: 12px;
+      width: 220px;
+    }
+
+    /* 4. YAN YANA 3'LÜ KART DÜZENİ */
+    .kart-grubu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .tatli-kart {
+      width: calc(33.333% - 13.4px);
+      background-color: #ffffff;
+      border: 1px solid #d9b6a7;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 12px rgba(59, 28, 19, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tatli-kart:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 22px rgba(59, 28, 19, 0.13);
+    }
+
+    .kart-gorsel-alan {
+      position: relative;
+      height: 185px;
+      width: 100%;
+      background-color: #fdf2ec;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 6px;
+    }
+
+    .kart-gorsel-alan img {
+      width: 100% ;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .renk-kutu {
+     display: none  !important;
+    }
+
+    .r-pembe { background-color: #fbcfe8; }
+    .r-mor { background-color: #ddd6fe; }
+    .r-yesil { background-color: #bbf7d0; }
+    .r-turuncu { background-color: #fed7aa; }
+    .r-sari { background-color: #fde68a; }
+    .r-mavi { background-color: #bae6fd; }
+
+    .kategori-etiket {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background-color: #3b1c13;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 3px 9px;
+      border-radius: 10px;
+    }
+
+    .kalp-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background-color: #ffffff;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .kart-govde {
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .kart-ust-satir {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .kart-baslik {
+      font-size: 15px;
+      font-weight: bold;
+      color: #3b1c13;
+    }
+
+    .fiyat-etiket {
+      font-size: 13px;
+      font-weight: bold;
+      color: #9e471e;
+      background-color: #fff2e8;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .kart-metin {
+      font-size: 12px;
+      color: #695149;
+      margin-bottom: 12px;
+      flex: 1;
+    }
+
+    .detay-btn {
+      width: 100%;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #c27846;
+      background-color: #f9e4d6;
+      color: #3b1c13;
+      font-weight: bold;
+      font-size: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .detay-btn:hover {
+      background-color: #3b1c13;
+      color: #ffffff;
+    }
+
+    /* 5. İÇECEK MENÜSÜ (4'LÜ ŞIK KARTLAR) */
+    .icecek-grubu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .icecek-kart {
+      width: calc(25% - 12px);
+      background-color: #ffffff;
+      border: 1px solid #d9b6a7;
+      border-radius: 12px;
+      padding: 16px 14px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(59, 28, 19, 0.05);
+    }
+
+    .icecek-ikon {
+      font-size: 40px;
+      margin-bottom: 8px;
+    }
+
+    .icecek-kart h4 {
+      font-size: 15px;
+      color: #3b1c13;
+      margin-bottom: 4px;
+    }
+
+    .icecek-kart p {
+      font-size: 12px;
+      color: #695149;
+      margin-bottom: 10px;
+    }
+
+    .icecek-kart img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 8px 0;
+      display: block;
+    }
+
+    .icecek-fiyat {
+      display: inline-block;
+      background-color: #3b1c13;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+
+    /* 6. CANLI SİPARİŞ & TUTAR HESAPLAYICI */
+    .hesap-kutu {
+      background: linear-gradient(135deg, #ffffff 0%, #fff6ef 100%);
+      border: 2px solid #c27846;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: flex-end;
+    }
+
+    .hesap-alan {
+      flex: 1 1 180px;
+    }
+
+    .hesap-alan label {
+      display: block;
+      font-size: 12px;
+      font-weight: bold;
+      color: #3b1c13;
+      margin-bottom: 5px;
+    }
+
+    .hesap-alan select,
+    .hesap-alan input {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #cfa898;
+      border-radius: 8px;
+      font-size: 13px;
+      background-color: #ffffff;
+    }
+
+    .hesap-sonuc-kart {
+      flex: 1 1 220px;
+      background-color: #3b1c13;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 12px 16px;
+      text-align: center;
+    }
+
+    .hesap-sonuc-kart span {
+      display: block;
+      font-size: 11px;
+      color: #f3d5bd;
+    }
+
+    .hesap-sonuc-kart strong {
+      font-size: 22px;
+      color: #fde68a;
+    }
+
+    /* 7. MUTFAK İPUÇLARI */
+    .ipuclar-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .ipucu-kart {
+      width: calc(50% - 8px);
+      background-color: #ffffff;
+      border-left: 4px solid #c27846;
+      border-top: 1px solid #e4c5b7;
+      border-right: 1px solid #e4c5b7;
+      border-bottom: 1px solid #e4c5b7;
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .ipucu-kart h4 {
+      color: #3b1c13;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .ipucu-kart p {
+      font-size: 12px;
+      color: #695149;
+    }
+
+    /* 8. HAKKIMIZDA */
+    .hakkimizda-kutu {
+      background-color: #ffffff;
+      border: 1px solid #d9b6a7;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .hakkimizda-sol {
+      flex: 1.5 1 320px;
+    }
+
+    .hakkimizda-sol h3 {
+      color: #3b1c13;
+      margin-bottom: 8px;
+    }
+
+    .hakkimizda-sol p {
+      font-size: 13px;
+      color: #695149;
+      margin-bottom: 8px;
+    }
+
+    .hakkimizda-sag {
+      flex: 1 1 240px;
+      background-color: #fdf1ea;
+      border: 1px dashed #9e471e;
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    /* 9. TABLO */
+    .tablo-kutu {
+      background-color: #ffffff;
+      border: 1px solid #d9b6a7;
+      border-radius: 12px;
+      padding: 14px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th {
+      background-color: #3b1c13;
+      color: #ffffff;
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #f0dcd2;
+    }
+
+    tr:hover td {
+      background-color: #fff8f4;
+    }
+
+    /* 10. SSS */
+    .sss-kutu {
+      background-color: #ffffff;
+      border: 1px solid #d9b6a7;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+    }
+
+    .sss-soru {
+      font-weight: bold;
+      color: #3b1c13;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .sss-cevap {
+      display: none;
+      margin-top: 8px;
+      font-size: 13px;
+      color: #695149;
+      padding-top: 8px;
+      border-top: 1px solid #f3e2da;
+    }
+
+    /* 11. YORUMLAR */
+    .yorum-grubu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .yorum-kutu {
+      width: calc(33.333% - 10px);
+      background-color: #ffffff;
+      border: 1px solid #d9b6a7;
+      border-radius: 10px;
+      padding: 15px;
+    }
+
+    .yildiz {
+      color: #e08a1e;
+      margin-bottom: 6px;
+    }
+
+    .yorum-kutu p {
+      font-size: 12px;
+      color: #695149;
+      font-style: italic;
+      margin-bottom: 8px;
+    }
+
+    .yorum-kisi {
+      font-size: 12px;
+      font-weight: bold;
+      color: #3b1c13;
+    }
+
+    /* 12. İLETİŞİM FORMU */
+    .iletisim-alan {
+      background-color: #ffffff;
+      border: 1px solid #d9b6a7;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .iletisim-sol {
+      flex: 1 1 260px;
+      font-size: 13px;
+      color: #523e37;
+    }
+
+    .iletisim-sol p {
+      margin-bottom: 8px;
+    }
+
+    .iletisim-sag {
+      flex: 1.3 1 300px;
+    }
+
+    .alan {
+      margin-bottom: 10px;
+    }
+
+    .alan label {
+      display: block;
+      font-size: 12px;
+      font-weight: bold;
+      color: #3b1c13;
+      margin-bottom: 4px;
+    }
+
+    .alan input,
+    .alan select,
+    .alan textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cfb0a2;
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: Arial, sans-serif;
+    }
+
+    .gonder-btn {
+      background-color: #3b1c13;
+      color: #ffffff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .sonuc-yazi {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: bold;
+      color: #1f6e3a;
+    }
+
+    /* FOOTER */
+    .alt-serit {
+      margin-top: 30px;
+      background-color: #3b1c13;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .yukari-link {
+      background-color: #c27846;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 16px;
+      font-weight: bold;
+    }
+
+    /* DETAYLI TARİF MODAL */
+    .modal-perde {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.55);
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      z-index: 999;
+      overflow-y: auto;
+    }
+
+    .modal-pencere {
+      background-color: #ffffff;
+      max-width: 560px;
+      width: 100%;
+      margin: auto;
+      border-radius: 12px;
+      padding: 20px;
+      border: 2px solid #3b1c13;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-baslik-satir {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      border-bottom: 2px solid #f0dcd2;
+      padding-bottom: 8px;
+    }
+
+    .kapat-x {
+      background: #3b1c13;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .modal-meta {
+      background-color: #fff3eb;
+      border: 1px solid #e3c2b2;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      color: #9e471e;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .modal-alt-baslik {
+      font-size: 14px;
+      font-weight: bold;
+      color: #3b1c13;
+      margin: 10px 0 5px;
+    }
+
+    .modal-liste {
+      padding-left: 18px;
+      font-size: 13px;
+      color: #2b1812;
+      margin-bottom: 8px;
+    }
+
+    .modal-liste li {
+      margin-bottom: 4px;
+    }
+
+    .modal-not {
+      background-color: #fdf1ea;
+      border-left: 4px solid #c27846;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: #3b1c13;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 820px) {
+      .tatli-kart,
+      .yorum-kutu,
+      .icecek-kart {
+        width: calc(50% - 10px);
+      }
+      .ipucu-kart {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .tatli-kart,
+      .yorum-kutu,
+      .icecek-kart {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body id="en-ust">
+
+  <div class="cerceve">
+
+    <!-- 1. BANNER -->
+    <header class="banner">
+      <div class="rozet">El Yapımı &bull; Günlük Taze Üretim</div>
+      <h1>TATLI ATÖLYESİ</h1>
+      <p>Geleneksel sütlü tatlılardan butik pastalara kadar özenle hazırlanan ev yapımı lezzetler.</p>
+    </header>
+
+    <!-- 2. YATAY MENÜ -->
+    <nav class="menu">
+      <div class="menu-sol">
+        <a href="#en-ust">Anasayfa</a>
+        <a href="#tatlilar">Tatlılarımız (12)</a>
+        <a href="#icecekler">İçecekler</a>
+        <a href="#hesaplayici">Tutar Hesapla</a>
+        <a href="#ipuclar">Püf Noktaları</a>
+        <a href="#fiyat-tablosu">Fiyat Listesi</a>
+        <a href="#sss">SSS</a>
+        <a href="#iletisim">İletişim</a>
+      </div>
+      <div class="fav-rozet">❤️ Favoriler: <span id="favSayac">0</span></div>
+    </nav>
+
+    <!-- 3. ÖZELLİK ŞERİDİ -->
+    <section class="ozellikler">
+      <div class="ozellik-kart">
+        <div class="ozellik-ikon">🥛</div>
+        <div>
+          <h4>%100 Doğal Süt</h4>
+          <p>Katkısız, günlük taze süt ile hazırlanır.</p>
+        </div>
+      </div>
+      <div class="ozellik-kart">
+        <div class="ozellik-ikon">👩‍🍳</div>
+        <div>
+          <h4>Ev Yapımı Reçeteler</h4>
+          <p>Hazır karışım kullanılmadan özenle pişirilir.</p>
+        </div>
+      </div>
+      <div class="ozellik-kart">
+        <div class="ozellik-ikon">🍰</div>
+        <div>
+          <h4>Özel Gün Siparişi</h4>
+          <p>Tepsi ve porsiyon seçenekleriyle hazırlanır.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TATLILARIMIZ (12 KART) -->
+    <section class="bolum" id="tatlilar">
+      <div class="bolum-baslik">
+        <h2>Tatlı Çeşitlerimiz</h2>
+        <p>Kategori seçerek tatlıları filtreleyebilir veya ayrıntılı tariflerini açabilirsiniz.</p>
+        <div class="cizgi"></div>
+      </div>
+
+      <div class="filtre-bar">
+        <div class="filtre-butonlar">
+          <button type="button" class="filtre-btn aktif" onclick="filtrele('hepsi', this)">Tümü (12)</button>
+          <button type="button" class="filtre-btn" onclick="filtrele('sutlu', this)">Sütlü Tatlılar</button>
+          <button type="button" class="filtre-btn" onclick="filtrele('pasta', this)">Pastalar</button>
+          <button type="button" class="filtre-btn" onclick="filtrele('serbetli', this)">Şerbetli</button>
+        </div>
+        <input type="text" class="arama-input" id="aramaKutusu" placeholder="Tatlı ara..." onkeyup="ara()">
+      </div>
+
+      <div class="kart-grubu" id="kartlarAlani">
+
+        <!-- 1. Karamelli Trileçe -->
+        <div class="tatli-kart" data-kat="sutlu" data-ad="karamelli trileçe">
+          <div class="kart-gorsel-alan">
+            <span class="kategori-etiket">Sütlü Tatlı</span>
+            <button type="button" class="kalp-btn" onclick="kalpBas(this)">🤍</button>
+            <img src="trilece.jpg" alt="Karamelli Trileçe" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="renk-kutu r-sari" style="display:none;"></div>
+          </div>
+          <div class="kart-govde">
+            <div class="kart-ust-satir">
+              <div class="kart-baslik">Karamelli Trileçe</div>
+              <span class="fiyat-etiket">110 TL</span>
+            </div>
+            <p class="kart-metin">Üç farklı sütle ıslatılmış yumuşacık kek ve üzerinde yanık karamel sos.</p>
+            <button type="button" class="detay-btn" onclick="acModal('trilece')">Tarif Detayı</button>
+          </div>
+        </div>
+
+        <!-- 2. Çilekli Borcam Cheesecake -->
+        <div class="tatli-kart" data-kat="pasta" data-ad="çilekli borcam cheesecake">
+          <div class="kart-gorsel-alan">
+            <span class="kategori-etiket">Pasta</span>
+            <button type="button" class="kalp-btn" onclick="kalpBas(this)">🤍</button>
+            <img src="chesscake.jpg" alt="Çilekli Chessecake" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="renk-kutu r-pembe"></div>
+          </div>
+          <div class="kart-govde">
+            <div class="kart-ust-satir">
+              <div class="kart-baslik">Çilekli Cheesecake</div>
+              <span class="fiyat-etiket">135 TL</span>
+            </div>
+            <p class="kart-metin">Kıtır bisküvi tabanı, kremsi labne dolgusu ve taze çilek sosuyla hafif lezzet.</p>
+            <button type="button" class="detay-btn" onclick="acModal('cheesecake')">Tarif Detayı</button>
+          </div>
+        </div>
+
+        <!-- 3. Fırın Sütlaç -->
+        <div class="tatli-kart" data-kat="sutlu" data-ad="fırın sütlaç">
+          <div class="kart-gorsel-alan">
+            <span class="kategori-etiket">Sütlü Tatlı</span>
+            <button type="button" class="kalp-btn" onclick="kalpBas(this)">🤍</button>
+           <img src="firin-sütlac.jpg" alt="Fırın Sütlaç" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="renk-kutu r-mor"></div>
+          </div>
+          <div class="kart-govde">
+            <div class="kart-ust-satir">
+              <div class="kart-baslik">Fırın Sütlaç</div>
+              <span class="fiyat-etiket">95 TL</span>
+            </div>
+            <p class="kart-metin">Kıvamlı süt ve pirinçle hazırlanıp fırında üzeri nar gibi kızarana kadar pişirilir.</p>
+            <button type="button" class="detay-btn" onclick="acModal('sutlac')">Tarif Detayı</button>
+          </div>
+        </div>
+
+        <!-- 4. Fıstıklı Magnolia -->
+        <div class="tatli-kart" data-kat="sutlu" data-ad="fıstıklı magnolia">
+          <div class="kart-gorsel-alan">
+            <span class="kategori-etiket">Sütlü Tatlı</span>
+            <button type="button" class="kalp-btn" onclick="kalpBas(this)">🤍</button>
+                 <img src="magnolia.jpg" alt="Fıstıklı Magnolia" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="renk-kutu r-yesil"></div>
+          </div>
+          <div class="kart-govde">
+            <div class="kart-ust-satir">
+              <div class="kart-baslik">Fıstıklı Magnolia</div>
+              <span class="fiyat-etiket">125 TL</span>
+            </div>
+            <p class="kart-metin">Vanilyalı muhallebi katları arasında bisküvi kırıkları ve Antep fıstığı.</p>
+            <button type="button" class="detay-btn" onclick="acModal('magnolia')">Tarif Detayı</button>
+          </div>
+        </div>
+
+        <!-- 5. Akışkan Sufle -->
+        <div class="tatli-kart" data-kat="pasta" data-ad="akışkan sufle">
+          <div class="kart-gorsel-alan">
+            <span class="kategori-etiket">Pasta</span>
+            <button type="button" class="kalp-btn" onclick="kalpBas(this)">🤍</button>
+                 <img src="sufle.jpg" alt="Akışkan Sufle" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="renk-kutu r-turuncu"></div>
+          </div>
+          <div class="kart-govde">
+            <div class="kart-ust-satir">
+              <div class="kart-baslik">Akışkan Sufle</div>
+              <span class="fiyat-etiket">130 TL</span>
+            </div>
+            <p class="kart-metin">Bitter çikolatalı, dışı hafif kek kıvamında içi sıcak ve akışkan tatlı.</p>
+            <button type="button" class="detay-btn" onclick="acModal('sufle')">Tarif Detayı</button>
+          </div>
+        </div>
+
+        <!-- 6. Cevizli Ev Baklavası -->
+        <div class="tatli-kart" data-kat="serbetli" data-ad="cevizli ev baklavası">
+          <div class="kart-gorsel-alan">
+            <span class="kategori-etiket">Şerbetli</span>
+            <button type="button" class="kalp-btn" onclick="kalpBas(this)">🤍</button>
+                 <img src="baklava.jpg" alt="Cevizli Ev Baklavası" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="renk-kutu r-sari"></div>
+          </div>
+          <div class="kart-govde">
+            <div class="kart-ust-satir">
+              <div class="kart-baslik">Cevizli Baklava</div>
+              <span class="fiyat-etiket">145 TL</span>
+            </div>
+            <p class="kart-metin">İnce açılmış katmanlar, bol ceviz içi ve kıvamlı şerbetiyle klasik tat.</p>
+            <button type="button" class="detay-btn" onclick="acModal('baklava')">Tarif Detayı</button>
+          </div>
+        </div>
+
+        <!-- 7. Profiterol -->
+        <div class="tatli-kart" data-kat="pasta" data-ad="profiterol">
+          <div class="kart-gorsel-alan">
+            <span class="kategori-etiket">Pasta</span>
+            <button type="button" class="kalp-btn" onclick="kalpBas(this)">🤍</button>
+                 <img src="profiterol.jpg" alt="Profiterol" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="renk-kutu r-mor"></div>
+          </div>
+          <div class="kart-govde">
+            <div class="kart-ust-satir">
+              <div class="kart-baslik">Profiterol</div>
+              <span class="fiyat-etiket">120 TL</span>
+            </div>
+            <p class="kart-metin">Pastacı kremalı minik hamur topları ve yoğun çikolata sosu.</p>
+            <button type="button" class="detay-btn" onclick="acModal('profiterol')">Tarif Detayı</button>
+          </div>
+        </div>
+
+        <!-- 8. Revani -->
+        <div class="tatli-kart" data-kat="serbetli" data-ad="revani">
+          <div class="kart-gorsel-alan">
+            <span class="kategori-etiket">Şerbetli</span>
+            <button type="button" class="kalp-btn" onclick="kalpBas(this)">🤍</button>
+                 <img src="revani.jpg" alt="Revani onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="renk-kutu r-yesil"></div>
+          </div>
+          <div class="kart-govde">
+            <div class="kart-ust-satir">
+              <div class="kart-baslik">Revani</div>
+              <span class="fiyat-etiket">100 TL</span>
+            </div>
+            <p class="kart-metin">İrmikli ve limon aromalı şerbetiyle yumuşak dokulu klasik tatlı.</p>
+            <button type="button" class="detay-btn" onclick="acModal('revani')">Tarif Detayı</button>
+          </div>
+        </div>
+
+        <!-- 9. İrmik Helvası -->
+        <div class="tatli-kart" data-kat="serbetli" data-ad="irmik helvası">
+          <div class="kart-gorsel-alan">
+            <span class="kategori-etiket">Şerbetli</span>
+            <button type="button" class="kalp-btn" onclick="kalpBas(this)">🤍</button>
+                 <img src="helva.jpg" alt="İrmik Helvası" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="renk-kutu r-turuncu"></div>
+          </div>
+          <div class="kart-govde">
+            <div class="kart-ust-satir">
+              <div class="kart-baslik">İrmik Helvası</div>
+              <span class="fiyat-etiket">95 TL</span>
+            </div>
+            <p class="kart-metin">Tereyağında kavrulmuş irmik ve sütle demlenen geleneksel lezzet.</p>
+            <button type="button" class="detay-btn" onclick="acModal('helva')">Tarif Detayı</button>
+          </div>
+        </div>
+
+        <!-- 10. San Sebastian Cheesecake -->
+        <div class="tatli-kart" data-kat="pasta" data-ad="san sebastian cheesecake">
+          <div class="kart-gorsel-alan">
+            <span class="kategori-etiket">Pasta</span>
+            <button type="button" class="kalp-btn" onclick="kalpBas(this)">🤍</button>
+                 <img src="san-sebastian.jpg" alt="San Sebastian Cheesecake" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="renk-kutu r-sari"></div>
+          </div>
+          <div class="kart-govde">
+            <div class="kart-ust-satir">
+              <div class="kart-baslik">San Sebastian</div>
+              <span class="fiyat-etiket">150 TL</span>
+            </div>
+            <p class="kart-metin">Üzeri karamelize kızarmış, içi akışkan kremamsı dokulu meşhur yanık cheesecake.</p>
+            <button type="button" class="detay-btn" onclick="acModal('sansebastian')">Tarif Detayı</button>
+          </div>
+        </div>
+
+        <!-- 11. Tiramisu -->
+        <div class="tatli-kart" data-kat="pasta" data-ad="tiramisu">
+          <div class="kart-gorsel-alan">
+            <span class="kategori-etiket">Pasta</span>
+            <button type="button" class="kalp-btn" onclick="kalpBas(this)">🤍</button>
+                 <img src="tiramisu.jpg" alt="Tiramisu" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="renk-kutu r-mavi"></div>
+          </div>
+          <div class="kart-govde">
+            <div class="kart-ust-satir">
+              <div class="kart-baslik">Klasik Tiramisu</div>
+              <span class="fiyat-etiket">130 TL</span>
+            </div>
+            <p class="kart-metin">Kahve ile ıslatılmış kedidili bisküvileri, labneli krema ve kakao örtüsü.</p>
+            <button type="button" class="detay-btn" onclick="acModal('tiramisu')">Tarif Detayı</button>
+          </div>
+        </div>
+
+        <!-- 12. Kazandibi -->
+        <div class="tatli-kart" data-kat="sutlu" data-ad="kazandibi">
+          <div class="kart-gorsel-alan">
+            <span class="kategori-etiket">Sütlü Tatlı</span>
+            <button type="button" class="kalp-btn" onclick="kalpBas(this)">🤍</button>
+                 <img src="kazandibi.jpg" alt="Kazandibi" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="renk-kutu r-pembe"></div>
+          </div>
+          <div class="kart-govde">
+            <div class="kart-ust-satir">
+              <div class="kart-baslik">Kazandibi</div>
+              <span class="fiyat-etiket">105 TL</span>
+            </div>
+            <p class="kart-metin">Altı hafifçe yakılarak karamelize edilmiş, ipeksi kıvamda saray tatlısı.</p>
+            <button type="button" class="detay-btn" onclick="acModal('kazandibi')">Tarif Detayı</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. İÇECEK MENÜSÜ -->
+    <section class="bolum" id="icecekler">
+      <div class="bolum-baslik">
+        <h2>Tatlı Yanı İçeceklerimiz</h2>
+        <p>Tatlı keyfinizi tamamlayacak taze demlenmiş sıcak ve soğuk içecekler</p>
+        <div class="cizgi"></div>
+      </div>
+
+      <div class="icecek-grubu">
+        <div class="icecek-kart">
+          <h4>Közde Türk Kahvesi</h4>
+          <img src="türk-kahvesi.jpg" alt="Türk Kahvesi" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <p>Bol köpüklü, çifte kavrulmuş çekirdekten geleneksel lezzet.</p>
+          <span class="icecek-fiyat">45 TL</span>
+        </div>
+        <div class="icecek-kart">
+          <h4>Yumuşak İçim Latte</h4>
+          <img src="latte.jpg" alt="Latte" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <p>Kadifemsi süt köpüğü ve taze espresso uyumu.</p>
+          <span class="icecek-fiyat">65 TL</span>
+        </div>
+        <div class="icecek-kart">
+          <h4>Tarçınlı Salep</h4>
+          <img src="salep.jpg" alt="Salep" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <p>Gerçek orkide kökünden hazırlanan kış klasiği.</p>
+          <span class="icecek-fiyat">60 TL</span>
+        </div>
+        <div class="icecek-kart">
+          <h4>Ev Yapımı Limonata</h4>
+          <img src="limonata.jpg" alt="Limonata" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <p>Taze nane yaprakları ve sıkma limon ile ferahlatıcı tat.</p>
+          <span class="icecek-fiyat">50 TL</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CANLI SİPARİŞ & TUTAR HESAPLAYICI -->
+    <section class="bolum" id="hesaplayici">
+      <div class="bolum-baslik">
+        <h2>Canlı Sipariş &amp; Tutar Hesaplayıcı</h2>
+        <p>Tatlı ve içecek seçiminizi yapın, porsiyon adedine göre toplam tutarı anında görün</p>
+        <div class="cizgi"></div>
+      </div>
+
+      <div class="hesap-kutu">
+        <div class="hesap-alan">
+          <label for="hesapTatli">Tatlı Seçiniz</label>
+          <select id="hesapTatli" onchange="tutarHesapla()">
+            <option value="110">Karamelli Trileçe (110 TL)</option>
+            <option value="135">Çilekli Cheesecake (135 TL)</option>
+            <option value="95">Fırın Sütlaç (95 TL)</option>
+            <option value="125">Fıstıklı Magnolia (125 TL)</option>
+            <option value="130">Akışkan Sufle (130 TL)</option>
+            <option value="145">Cevizli Baklava (145 TL)</option>
+            <option value="120">Profiterol (120 TL)</option>
+            <option value="100">Revani (100 TL)</option>
+            <option value="95">İrmik Helvası (95 TL)</option>
+            <option value="150">San Sebastian (150 TL)</option>
+            <option value="130">Klasik Tiramisu (130 TL)</option>
+            <option value="105">Kazandibi (105 TL)</option>
+          </select>
+        </div>
+
+        <div class="hesap-alan">
+          <label for="hesapAdet">Porsiyon Adedi</label>
+          <input type="number" id="hesapAdet" value="1" min="1" max="20" oninput="tutarHesapla()">
+        </div>
+
+        <div class="hesap-alan">
+          <label for="hesapIcecek">Yanına İçecek</label>
+          <select id="hesapIcecek" onchange="tutarHesapla()">
+            <option value="0">İçecek İstemiyorum (0 TL)</option>
+            <option value="45">Türk Kahvesi (+45 TL)</option>
+            <option value="65">Latte (+65 TL)</option>
+            <option value="60">Tarçınlı Salep (+60 TL)</option>
+            <option value="50">Ev Yapımı Limonata (+50 TL)</option>
+          </select>
+        </div>
+
+        <div class="hesap-sonuc-kart">
+          <span>Tahmini Toplam Tutar</span>
+          <strong id="toplamTutarYazi">110 TL</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. MUTFAK PÜF NOKTALARI -->
+    <section class="bolum" id="ipuclar">
+      <div class="bolum-baslik">
+        <h2>Mutfak Püf Noktaları</h2>
+        <p>Tatlı yapımında kıvam ve lezzet dengesini sağlayan temel kurallar</p>
+        <div class="cizgi"></div>
+      </div>
+
+      <div class="ipuclar-grid">
+        <div class="ipucu-kart">
+          <h4>1. Karamel Sosun Kıvamı</h4>
+          <p>Şeker erirken karıştırmayı abartmadan hafif kehribar rengine ulaşınca tereyağı ve kremayı dikkatli ekleyin.</p>
+        </div>
+        <div class="ipucu-kart">
+          <h4>2. Sütlü Tatlıları Dinlendirme</h4>
+          <p>Trileçe, magnolia ve sütlaç gibi tatlılar buzdolabında en az 3-4 saat dinlendiğinde kıvamı oturur.</p>
+        </div>
+        <div class="ipucu-kart">
+          <h4>3. Şerbet Sıcaklık Dengesi</h4>
+          <p>Sıcak tatlıya ılık şerbet veya ılık tatlıya soğuk şerbet dökmek hamurlaşmayı önler ve çıtırlığı korur.</p>
+        </div>
+        <div class="ipucu-kart">
+          <h4>4. Oda Sıcaklığında Malzeme</h4>
+          <p>Yumurta ve tereyağı gibi malzemelerin oda sıcaklığında olması keklerin homojen kabarmasını sağlar.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. HAKKIMIZDA -->
+    <section class="bolum" id="hakkimizda">
+      <div class="bolum-baslik">
+        <h2>Atölyemiz Hakkında</h2>
+        <p>Web Tasarım Temelleri dersi için hazırlanan butik tatlı sitesi</p>
+        <div class="cizgi"></div>
+      </div>
+
+      <div class="hakkimizda-kutu">
+        <div class="hakkimizda-sol">
+          <h3>Doğal Malzeme, Temiz Sunum</h3>
+          <p>Tatlı Atölyesi projesi; sütlü tatlılar, pastalar, şerbetli lezzetler ve içeceklerin düzenli kartlar, filtreler, hesaplayıcı ve tablolar halinde sunulabilmesi amacıyla tasarlanmıştır.</p>
+          <p>Sayfa içeriğinde hem görsel kutular hem de ayrıntılı tarif pencereleri bir arada kullanılarak zengin ve okunabilir bir yapı oluşturulmuştur.</p>
+        </div>
+        <div class="hakkimizda-sag">
+          <div style="font-size:40px; margin-bottom:6px;">🍮</div>
+          <h4>Günün İkilisi</h4>
+          <p style="font-size:12px; color:#695149;">Haftanın favorisi <strong>San Sebastian</strong> ve yanında <strong>Közde Türk Kahvesi</strong>!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. FİYAT VE PORSİYON TABLOSU -->
+    <section class="bolum" id="fiyat-tablosu">
+      <div class="bolum-baslik">
+        <h2>Menü ve Porsiyon Tablosu</h2>
+        <p>12 tatlı çeşidinin porsiyon, kalori ve fiyat karşılaştırması</p>
+        <div class="cizgi"></div>
+      </div>
+
+      <div class="tablo-kutu">
+        <table>
+          <thead>
+            <tr>
+              <th>Tatlı Adı</th>
+              <th>Kategori</th>
+              <th>Porsiyon</th>
+              <th>Kalori</th>
+              <th>Fiyat</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Karamelli Trileçe</strong></td><td>Sütlü Tatlı</td><td>180 gr</td><td>310 kcal</td><td>110 TL</td></tr>
+            <tr><td><strong>Çilekli Cheesecake</strong></td><td>Pasta</td><td>200 gr</td><td>340 kcal</td><td>135 TL</td></tr>
+            <tr><td><strong>Fırın Sütlaç</strong></td><td>Sütlü Tatlı</td><td>220 gr</td><td>265 kcal</td><td>95 TL</td></tr>
+            <tr><td><strong>Fıstıklı Magnolia</strong></td><td>Sütlü Tatlı</td><td>190 gr</td><td>320 kcal</td><td>125 TL</td></tr>
+            <tr><td><strong>Akışkan Sufle</strong></td><td>Pasta</td><td>160 gr</td><td>390 kcal</td><td>130 TL</td></tr>
+            <tr><td><strong>Cevizli Baklava</strong></td><td>Şerbetli</td><td>150 gr</td><td>420 kcal</td><td>145 TL</td></tr>
+            <tr><td><strong>Profiterol</strong></td><td>Pasta</td><td>175 gr</td><td>350 kcal</td><td>120 TL</td></tr>
+            <tr><td><strong>Revani</strong></td><td>Şerbetli</td><td>180 gr</td><td>315 kcal</td><td>100 TL</td></tr>
+            <tr><td><strong>İrmik Helvası</strong></td><td>Şerbetli</td><td>170 gr</td><td>330 kcal</td><td>95 TL</td></tr>
+            <tr><td><strong>San Sebastian</strong></td><td>Pasta</td><td>190 gr</td><td>410 kcal</td><td>150 TL</td></tr>
+            <tr><td><strong>Klasik Tiramisu</strong></td><td>Pasta</td><td>185 gr</td><td>345 kcal</td><td>130 TL</td></tr>
+            <tr><td><strong>Karamelize Kazandibi</strong></td><td>Sütlü Tatlı</td><td>200 gr</td><td>280 kcal</td><td>105 TL</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 10. SSS -->
+    <section class="bolum" id="sss">
+      <div class="bolum-baslik">
+        <h2>Sıkça Sorulan Sorular</h2>
+        <p>Merak edilen detaylara hızlı yanıtlar</p>
+        <div class="cizgi"></div>
+      </div>
+
+      <div class="sss-kutu">
+        <div class="sss-soru" onclick="sssAc(this)">
+          <span>Tatlılar nasıl saklanmalıdır?</span>
+          <span>+</span>
+        </div>
+        <div class="sss-cevap">
+          Sütlü tatlılar ve pastalar buzdolabında 2-4 derece arasında kapalı kapta saklanmalıdır.
+        </div>
+      </div>
+
+      <div class="sss-kutu">
+        <div class="sss-soru" onclick="sssAc(this)">
+          <span>Tepsi şeklinde sipariş verilebilir mi?</span>
+          <span>+</span>
+        </div>
+        <div class="sss-cevap">
+          Evet, özel günler ve toplantılar için tepsi bazında hazırlık yapılabilir.
+        </div>
+      </div>
+
+      <div class="sss-kutu">
+        <div class="sss-soru" onclick="sssAc(this)">
+          <span>Sayfadaki filtre, arama ve tutar hesaplayıcı nasıl çalışır?</span>
+          <span>+</span>
+        </div>
+        <div class="sss-cevap">
+          Kategori düğmelerine veya arama kutusuna göre kartlar anında filtrelenir; hesaplayıcı bölümünde ise seçtiğiniz adet ve içeceğe göre toplam fiyat otomatik güncellenir.
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. YORUMLAR -->
+    <section class="bolum" id="yorumlar">
+      <div class="bolum-baslik">
+        <h2>Değerlendirmeler</h2>
+        <p>Tatlı çeşitleri hakkında kullanıcı yorumları</p>
+        <div class="cizgi"></div>
+      </div>
+
+      <div class="yorum-grubu">
+        <div class="yorum-kutu">
+          <div class="yildiz">★★★★★</div>
+          <p>"Karamelli trileçenin kıvamı ve yumuşaklığı çok dengeli, kesinlikle ilk sırada."</p>
+          <div class="yorum-kisi">Selin K.</div>
+        </div>
+        <div class="yorum-kutu">
+          <div class="yildiz">★★★★★</div>
+          <p>"San Sebastian ve tiramisu tam kıvamında, yanında Türk kahvesi harika gidiyor."</p>
+          <div class="yorum-kisi">Mert A.</div>
+        </div>
+        <div class="yorum-kutu">
+          <div class="yildiz">★★★★★</div>
+          <p>"Kazandibi ve fırın sütlaç sunumu gayet düzenli ve göze hitap ediyor."</p>
+          <div class="yorum-kisi">Zeynep D.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. İLETİŞİM -->
+    <section class="bolum" id="iletisim">
+      <div class="bolum-baslik">
+        <h2>İletişim ve Mesaj</h2>
+        <p>Sorularınız veya sipariş notlarınız için formu doldurabilirsiniz</p>
+        <div class="cizgi"></div>
+      </div>
+
+      <div class="iletisim-alan">
+        <div class="iletisim-sol">
+          <h3 style="color:#3b1c13; margin-bottom:8px;">Atölye Bilgileri</h3>
+          <p><strong>Konum:</strong> İzmit / Kocaeli</p>
+          <p><strong>Çalışma Saatleri:</strong> 09:00 - 21:00</p>
+          <p><strong>E-posta:</strong> iletisim@tatliatolyesi.com</p>
+        </div>
+
+        <div class="iletisim-sag">
+          <form onsubmit="mesajGonder(event)">
+            <div class="alan">
+              <label for="ad">Ad Soyad</label>
+              <input type="text" id="ad" placeholder="Adınızı yazınız" required>
+            </div>
+            <div class="alan">
+              <label for="secim">Tatlı Seçimi</label>
+              <select id="secim">
+                <option>Karamelli Trileçe</option>
+                <option>Çilekli Cheesecake</option>
+                <option>Fırın Sütlaç</option>
+                <option>Fıstıklı Magnolia</option>
+                <option>Akışkan Sufle</option>
+                <option>Cevizli Baklava</option>
+                <option>Profiterol</option>
+                <option>Revani</option>
+                <option>İrmik Helvası</option>
+                <option>San Sebastian Cheesecake</option>
+                <option>Klasik Tiramisu</option>
+                <option>Karamelize Kazandibi</option>
+              </select>
+            </div>
+            <div class="alan">
+              <label for="not">Mesajınız</label>
+              <textarea id="not" rows="3" placeholder="Notunuzu yazınız..." required></textarea>
+            </div>
+            <button type="submit" class="gonder-btn">Gönder</button>
+            <div class="sonuc-yazi" id="sonucMetni"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="alt-serit">
+      <div>2026 TATLI ATÖLYESİ &bull; Web Tasarım Temelleri Projesi</div>
+      <a href="#en-ust" class="yukari-link">Yukarı Çık</a>
+    </footer>
+
+  </div>
+
+  <!-- DETAYLI TARİF MODAL -->
+  <div class="modal-perde" id="modalKutusu" onclick="disTikla(event)">
+    <div class="modal-pencere">
+      <div class="modal-baslik-satir">
+        <h3 id="mBaslik" style="color:#3b1c13;">Başlık</h3>
+        <button type="button" class="kapat-x" onclick="kapatModal()">&times;</button>
+      </div>
+      <div class="modal-meta" id="mBilgi"></div>
+
+      <div class="modal-alt-baslik">Malzemeler</div>
+      <ul class="modal-liste" id="mMalzemeler"></ul>
+
+      <div class="modal-alt-baslik">Adım Adım Hazırlanışı</div>
+      <ol class="modal-liste" id="mAdimlar"></ol>
+
+      <div class="modal-not" id="mNot"></div>
+    </div>
+  </div>
+
+  <script>
+    const tarifler = {
+      trilece: {
+        ad: "Karamelli Trileçe",
+        meta: "Hazırlama: 45 dk | Porsiyon: 180 gr | Kalori: 310 kcal",
+        malzemeler: [
+          "Kek için: 4 adet yumurta, 1 su bardağı toz şeker, 1.5 su bardağı un, 1 paket kabartma tozu, 1 paket vanilin",
+          "Sütlü sos için: 3 su bardağı süt, 200 ml sıvı krema, 2 yemek kaşığı toz şeker",
+          "Karamel sos için: 1 su bardağı toz şeker, 1 yemek kaşığı tereyağı, 150 ml sıvı krema"
+        ],
+        adimlar: [
+          "Yumurta ve toz şekeri köpük köpük beyazlaşana kadar çırpın; un, kabartma tozu ve vanilini eleyerek ekleyip spatula ile karıştırın.",
+          "Yağlanmış borcama döküp 170 derece önceden ısıtılmış fırında yaklaşık 25-30 dakika pişirin.",
+          "Süt, krema ve şekeri karıştırın; fırından çıkan ılık kekin üzerine kürdanla delikler açıp sosu gezdirin.",
+          "Ayrı bir tavada şekeri kısık ateşte eritip karamel rengi alınca tereyağı ve kremayı ekleyerek sosu hazırlayın.",
+          "Kek sütü çektikten sonra karamel sosu üzerine yayın ve buzdolabında en az 3 saat dinlendirip servis edin."
+        ],
+        not: "Karamel sosu eklerken sıçrayabileceği için ocağın altını kısın ve tahta kaşıkla dikkatli karıştırın."
+      },
+      cheesecake: {
+        ad: "Çilekli Borcam Cheesecake",
+        meta: "Hazırlama: 35 dk + Soğuma | Porsiyon: 200 gr | Kalori: 340 kcal",
+        malzemeler: [
+          "Taban için: 2 paket burçak veya yulaflı bisküvi, 100 gr erimiş tereyağı, yarım çay bardağı fındık",
+          "Krema için: 400 gr labne peyniri, 200 ml sıvı krema, 1 su bardağı pudra şekeri, 1 paket vanilin",
+          "Sos için: 250 gr taze çilek, 3 yemek kaşığı şeker, 1 tatlı kaşığı nişasta"
+        ],
+        adimlar: [
+          "Robottan geçirilen bisküvileri erimiş tereyağı ile harmanlayıp borcamın tabanına bastırarak yayın ve buzdolabında 15 dakika bekletin.",
+          "Labne, soğuk krema, pudra şekeri ve vanilini kıvam alana kadar çırpıp bisküvi tabanının üzerine eşit şekilde dağıtın.",
+          "Doğranmış çilek, şeker ve nişastayı sos tenceresinde koyulaşana kadar pişirip ılındıktan sonra tatlının üzerine dökün.",
+          "En az 3-4 saat buzdolabında dinlendirdikten sonra dilimleyerek servis edin."
+        ],
+        not: "Çilek sosunu sıcak haldeyken kremanın üzerine dökmemeye özen gösterin; ılınmasını bekleyin."
+      },
+      sutlac: {
+        ad: "Fırın Sütlaç",
+        meta: "Hazırlama: 40 dk | Porsiyon: 220 gr | Kalori: 265 kcal",
+        malzemeler: [
+          "1 litre günlük süt, 1 çay bardağı baldo pirinç, 1.5 su bardağı su",
+          "1 su bardağı toz şeker, 3 yemek kaşığı buğday nişastası, 1 paket vanilin",
+          "Üzeri için: 1 yemek kaşığı tereyağı ve isteğe bağlı fındık"
+        ],
+        adimlar: [
+          "Yıkanmış pirinci su ile tencereye alıp suyunu çekene kadar kısık ateşte haşlayın.",
+          "Sütü ekleyip karıştırarak kaynamaya bırakın, ardından toz şekeri ilave edip 10 dakika daha pişirin.",
+          "Nişastayı az soğuk sütle açıp tencereye ekleyin; tatlı boza kıvamına gelene kadar karıştırın ve vanilini katıp ocaktan alın.",
+          "Fırın kaplarına paylaştırın, üzerlerine minik tereyağı parçaları koyup fırının üst rafında üzeri kızarana kadar fırınlayın."
+        ],
+        not: "Soğudukça kıvamı koyulaşacağı için ocaktan alırken çok katı olmamasına dikkat edin."
+      },
+      magnolia: {
+        ad: "Fıstıklı Magnolia",
+        meta: "Hazırlama: 25 dk | Porsiyon: 190 gr | Kalori: 320 kcal",
+        malzemeler: [
+          "1 litre süt, 2 yemek kaşığı un, 2 yemek kaşığı nişasta, 1 su bardağı şeker, 1 adet yumurta sarısı",
+          "Soğuduktan sonra eklemek için: 1 paket sıvı krema ve 1 paket vanilin",
+          "Katmanlar için: 1.5 paket bebe bisküvisi veya yulaflı bisküvi ve iri çekilmiş Antep fıstığı"
+        ],
+        adimlar: [
+          "Süt, un, nişasta, şeker ve yumurta sarısını tencerede topak kalmayacak şekilde çırpıp orta ateşte koyulaşana kadar pişirin.",
+          "Koyulaşan muhallebiyi başka bir kaba alıp üzeri kabuk bağlamasın diye streç filmle kapatarak soğutun.",
+          "Soğuyan muhallebiye krema ve vanilini ekleyip mikserle 2-3 dakika pürüzsüz hale gelene kadar çırpın.",
+          "Kupların tabanına ufalanmış bisküvi ve fıstık koyun, üzerine krema ekleyin ve katmanları tamamlayıp soğuk servis edin."
+        ],
+        not: "Bisküvilerin lapa olmaması için kupları servis saatine yakın katmanlandırmak daha iyi sonuç verir."
+      },
+      sufle: {
+        ad: "Akışkan Sufle",
+        meta: "Hazırlama: 15 dk | Porsiyon: 160 gr | Kalori: 390 kcal",
+        malzemeler: [
+          "100 gr bitter çikolata, 50 gr tereyağı",
+          "3 adet yumurta, yarım su bardağı toz şeker, yarım su bardağı un",
+          "Kapları yağlamak için az tereyağı ve üzeri için pudra şekeri"
+        ],
+        adimlar: [
+          "Bitter çikolata ve tereyağını benmari usulü veya kısık ateşte eritip karıştırın ve biraz ılınmaya bırakın.",
+          "Yumurta ve toz şekeri şeker eriyene kadar çırpın, çikolatalı karışımı ekleyip karıştırın.",
+          "Unu ekleyip pürüzsüz bir hamur elde edin ve yağlanmış sufle kaplarına eşit paylaştırın.",
+          "Önceden ısıtılmış 200 derece fırında 8-9 dakika pişirip bekletmeden sıcak servis edin."
+        ],
+        not: "Fırında 10-12 dakikayı geçirmek içinin akışkanlığını kaybetmesine neden olabilir; üstü hafif çatlayınca alın."
+      },
+      baklava: {
+        ad: "Cevizli Ev Baklavası",
+        meta: "Hazırlama: 90 dk | Porsiyon: 150 gr | Kalori: 420 kcal",
+        malzemeler: [
+          "Hamur için: 1 çay bardağı süt, 1 çay bardağı sıvıyağ, 1 adet yumurta, 1 yemek kaşığı sirke, aldığı kadar un",
+          "İç ve üzeri için: 200 gr iri çekilmiş ceviz, 200 gr tereyağı, açmak için nişasta",
+          "Şerbet için: 2.5 su bardağı toz şeker, 2.5 su bardağı su, birkaç damla limon suyu"
+        ],
+        adimlar: [
+          "Hamur malzemelerini yoğurup orta yumuşaklıkta bir hamur elde edin, bezelere ayırıp 30 dakika dinlendirin.",
+          "Bezeleri nişasta yardımıyla incecik açın; aralarına ve üzerine bol ceviz serperek tepsiye yerleştirin.",
+          "Baklavayı istediğiniz boyutta dilimleyin, eritilmiş ve köpüğü alınmış tereyağını gezdirip 170 derecede altın rengi alana kadar pişirin.",
+          "Kaynayan su ve şekeri 10 dakika kaynatıp limon suyunu ekleyin; sıcak baklavanın üzerine ılık şerbeti dökün."
+        ],
+        not: "Tereyağını eritirken üzerinde oluşan beyaz köpüğü alıp dibindeki tortuyu dökmemek tatlının yanmasını önler."
+      },
+      profiterol: {
+        ad: "Profiterol",
+        meta: "Hazırlama: 45 dk | Porsiyon: 175 gr | Kalori: 350 kcal",
+        malzemeler: [
+          "Hamur için: 1 su bardağı su, 1 su bardağı un, 60 gr tereyağı, 3 adet yumurta, bir çimdik tuz",
+          "Krema için: 2.5 su bardağı süt, 2 yemek kaşığı un, 1 yemek kaşığı nişasta, yarım su bardağı şeker, 1 paket vanilin",
+          "Çikolata sosu için: 150 gr bitter/sütlü çikolata, 150 ml sıvı krema"
+        ],
+        adimlar: [
+          "Su, tereyağı ve tuzu kaynatıp unu ekleyin, hamur toparlanıp tencere dibine hafif tutana kadar pişirip ılınmaya bırakın.",
+          "Ilık hamura yumurtaları teker teker yedirin; sıkma torbası veya kaşıkla yağlı kağıt serili tepsiye ceviz büyüklüğünde sıkın.",
+          "180 derece fırında yaklaşık 25-30 dakika pişirip soğutun.",
+          "Krema malzemelerini koyulaşana kadar pişirip soğutun; soğuyan hamurların içine krema doldurup üzerine erimiş çikolatalı sosu gezdirin."
+        ],
+        not: "Hamur pişirilip soğuduktan sonra içine krema doldurmak topların yumuşayıp sönmesini önler."
+      },
+      revani: {
+        ad: "Revani",
+        meta: "Hazırlama: 40 dk | Porsiyon: 180 gr | Kalori: 315 kcal",
+        malzemeler: [
+          "Kek için: 3 yumurta, 1 su bardağı toz şeker, 1 su bardağı yoğurt, 1 su bardağı irmik, 1 su bardağı un, 1 paket kabartma tozu, 1 paket vanilin",
+          "Şerbet için: 3 su bardağı su, 2.5 su bardağı toz şeker, 3-4 damla limon suyu"
+        ],
+        adimlar: [
+          "Önce su ve şekeri kaynatıp limon suyunu ekleyin, 5 dakika daha kaynatıp soğumaya bırakın.",
+          "Yumurta ve şekeri çırpın; yoğurt, irmik, un, kabartma tozu ve vanilini ekleyip karıştırın.",
+          "Yağlanmış tepsiye döküp 175 derecede üzeri kızarana kadar yaklaşık 30 dakika pişirin.",
+          "Fırından çıkan sıcak revaninin üzerine soğumuş şerbeti gezdirin ve şerbeti çekince dilimleyin."
+        ],
+        not: "Kek sıcak, şerbet soğuk olduğunda revani hamurlaşmadan şerbeti dengeli çeker."
+      },
+      helva: {
+        ad: "İrmik Helvası",
+        meta: "Hazırlama: 25 dk | Porsiyon: 170 gr | Kalori: 330 kcal",
+        malzemeler: [
+          "1.5 su bardağı irmik, 3 yemek kaşığı tereyağı",
+          "1 su bardağı süt, yarım su bardağı su, 1 su bardağı toz şeker",
+          "İsteğe bağlı: 2 yemek kaşığı dolmalık fıstık veya ceviz"
+        ],
+        adimlar: [
+          "Tereyağını eritip irmiği ve varsa fıstığı ekleyin; sürekli karıştırarak rengi dönene kadar kavurun.",
+          "Ayrı bir kapta süt, su ve toz şekeri şeker eriyene kadar karıştırın.",
+          "Kavrulmuş irmiğe sütlü karışımı dikkatlice dökün, kapağını kapatıp kısık ateşte suyunu çekene kadar pişirin.",
+          "Ocaktan aldıktan sonra 10 dakika demlendirip kaselerle şekil vererek servis edin."
+        ],
+        not: "Sıvıyı dökerken sıçrayabileceği için tencereyi ocaktan bir anlık çekip dökmek daha güvenlidir."
+      },
+      sansebastian: {
+        ad: "San Sebastian Cheesecake",
+        meta: "Hazırlama: 40 dk + Soğuma | Porsiyon: 190 gr | Kalori: 410 kcal",
+        malzemeler: [
+          "600 gr taze krem peynir veya labne, 1.5 su bardağı toz şeker",
+          "4 adet oda sıcaklığında yumurta, 400 ml sıvı krema",
+          "2 yemek kaşığı un, 1 paket vanilin"
+        ],
+        adimlar: [
+          "Krem peynir ve toz şekeri pürüzsüz olana dek çırpın; yumurtaları teker teker ekleyip karıştırın.",
+          "Sıvı kremayı ilave edip düşük devirde karıştırdıktan sonra elenmiş un ve vanilini ekleyin.",
+          "Yağlı kağıt serilmiş kelepçeli kalıba döküp önceden ısıtılmış 220 derece fırında üstü koyu karamel rengi alana dek 25-30 dakika pişirin.",
+          "Oda sıcaklığına gelince buzdolabında en az 4 saat dinlendirip çikolata sos eşliğinde servis edin."
+        ],
+        not: "Fırından çıkardığınızda ortasının hafifçe sallanıyor olması soğuduğunda o meşhur akışkan kıvamı verecektir."
+      },
+      tiramisu: {
+        ad: "Klasik Tiramisu",
+        meta: "Hazırlama: 30 dk | Porsiyon: 185 gr | Kalori: 345 kcal",
+        malzemeler: [
+          "1 paket kedidili bisküvi, ıslatmak için 1.5 su bardağı ılık su + 2 yemek kaşığı granül kahve + 1 tatlı kaşığı şeker",
+          "Krema için: 2.5 su bardağı süt, 3 yemek kaşığı un, 4 yemek kaşığı toz şeker, 1 adet yumurta sarısı, 200 gr labne peyniri",
+          "Üzeri için: 2 yemek kaşığı kakao"
+        ],
+        adimlar: [
+          "Süt, un, şeker ve yumurta sarısını tencerede koyulaşana kadar pişirip ılınmaya bırakın.",
+          "Ilıyan muhallebiye labne peynirini ekleyip mikserle pürüzsüz krema kıvamına getirin.",
+          "Kedidili bisküvileri kahveli karışıma batırıp kalıba dizin, üzerine kremanın yarısını yayın.",
+          "İkinci kat bisküvi ve kalan kremayı ekleyip buzdolabında dinlendirin; servis öncesi üzerine bol kakao eleyin."
+        ],
+        not: "Bisküvileri kahveye batırıp hemen çıkarın; uzun süre bekletmek bisküvilerin dağılmasına yol açar."
+      },
+      kazandibi: {
+        ad: "Karamelize Kazandibi",
+        meta: "Hazırlama: 35 dk | Porsiyon: 200 gr | Kalori: 280 kcal",
+        malzemeler: [
+          "1 litre günlük süt, 1 su bardağı toz şeker",
+          "3 yemek kaşığı pirinç unu, 3 yemek kaşığı buğday nişastası",
+          "1 yemek kaşığı tereyağı, 1 paket vanilin, tepsi tabanı için 3 yemek kaşığı pudra şekeri"
+        ],
+        adimlar: [
+          "Süt, toz şeker, pirinç unu ve nişastayı tencerede sürekli karıştırarak koyu muhallebi kıvamında pişirin; ocaktan alınca tereyağı ve vanilin ekleyin.",
+          "Fırın tepsisinin tabanını yağlayıp pudra şekerini eşit şekilde serpin.",
+          "Muhallebiden ince bir katman yayıp tepsiyi ocak üzerinde çevire çevire tabandaki şekeri karamelize edin.",
+          "Kalan muhallebiyi üzerine döküp soğutun, dilimleyerek spatula ile rulo yapıp servis edin."
+        ],
+        not: "Tepsiyi ocak üzerinde sürekli hareket ettirmek tek bir noktanın yanmasını önleyip eşit karamel rengi sağlar."
+      }
+    };
+
+    let favAdet = 0;
+    function kalpBas(btn) {
+      if (btn.textContent === '🤍') {
+        btn.textContent = '❤️';
+        favAdet++;
+      } else {
+        btn.textContent = '🤍';
+        favAdet--;
+      }
+      document.getElementById('favSayac').textContent = favAdet;
+    }
+
+    function filtrele(kat, btn) {
+      document.querySelectorAll('.filtre-btn').forEach(b => b.classList.remove('aktif'));
+      btn.classList.add('aktif');
+
+      document.querySelectorAll('#kartlarAlani .tatli-kart').forEach(kart => {
+        if (kat === 'hepsi' || kart.getAttribute('data-kat') === kat) {
+          kart.style.display = 'flex';
+        } else {
+          kart.style.display = 'none';
+        }
+      });
+    }
+
+    function ara() {
+      const kelime = document.getElementById('aramaKutusu').value.toLowerCase();
+      document.querySelectorAll('#kartlarAlani .tatli-kart').forEach(kart => {
+        const ad = kart.getAttribute('data-ad');
+        kart.style.display = ad.includes(kelime) ? 'flex' : 'none';
+      });
+    }
+
+    function tutarHesapla() {
+      const tatliFiyat = Number(document.getElementById('hesapTatli').value) || 0;
+      const adet = Math.max(1, Number(document.getElementById('hesapAdet').value) || 1);
+      const icecekFiyat = Number(document.getElementById('hesapIcecek').value) || 0;
+      const toplam = (tatliFiyat + icecekFiyat) * adet;
+      document.getElementById('toplamTutarYazi').textContent = toplam + ' TL';
+    }
+
+    function acModal(anahtar) {
+      const t = tarifler[anahtar];
+      if (!t) return;
+
+      document.getElementById('mBaslik').textContent = t.ad;
+      document.getElementById('mBilgi').textContent = t.meta;
+
+      const malzemeUl = document.getElementById('mMalzemeler');
+      malzemeUl.innerHTML = '';
+      t.malzemeler.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        malzemeUl.appendChild(li);
+      });
+
+      const adimOl = document.getElementById('mAdimlar');
+      adimOl.innerHTML = '';
+      t.adimlar.forEach(adim => {
+        const li = document.createElement('li');
+        li.textContent = adim;
+        adimOl.appendChild(li);
+      });
+
+      document.getElementById('mNot').innerHTML = '<strong>Püf Noktası:</strong> ' + t.not;
+      document.getElementById('modalKutusu').style.display = 'flex';
+    }
+
+    function kapatModal() {
+      document.getElementById('modalKutusu').style.display = 'none';
+    }
+
+    function disTikla(e) {
+      if (e.target.id === 'modalKutusu') kapatModal();
+    }
+
+    function sssAc(el) {
+      const cevap = el.nextElementSibling;
+      const isaret = el.lastElementChild;
+      if (cevap.style.display === 'block') {
+        cevap.style.display = 'none';
+        isaret.textContent = '+';
+      } else {
+        cevap.style.display = 'block';
+        isaret.textContent = '-';
+      }
+    }
+
+    function mesajGonder(e) {
+      e.preventDefault();
+      const ad = document.getElementById('ad').value;
+      const secim = document.getElementById('secim').value;
+      document.getElementById('sonucMetni').textContent =
+        'Teşekkürler ' + ad + '! "' + secim + '" için mesajınız kaydedildi.';
+      e.target.reset();
+    }
+  </script>
+
+</body>
+</html>
