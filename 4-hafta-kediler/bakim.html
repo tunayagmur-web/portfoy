@@ -1,31 +1,193 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kedi Bakımı</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedi Bakımı - Sevimli Kediler Dünyası</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fcf5f0;
+      color: #3e2723;
+      line-height: 1.6;
+      padding: 20px 15px 40px;
+    }
+
+    .cerceve {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .banner {
+      background: linear-gradient(135deg, #b85c38 0%, #e07a5f 60%, #f4a261 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 36px 20px;
+      border-radius: 14px;
+      border: 2px solid #8c4327;
+      box-shadow: 0 8px 20px rgba(184, 92, 56, 0.15);
+    }
+
+    .rozet {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .banner h1 {
+      font-size: 30px;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+
+    .banner p {
+      font-size: 14px;
+      color: #ffecd1;
+    }
+
+    .nav-menu {
+      background-color: #ffffff;
+      border: 2px solid #b85c38;
+      border-radius: 10px;
+      margin-top: 14px;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(184, 92, 56, 0.08);
+    }
+
+    .nav-menu a {
+      text-decoration: none;
+      color: #3e2723;
+      font-weight: bold;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background-color: #fdf2ec;
+      border: 1px solid #e6c6b8;
+      transition: 0.2s ease;
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a.aktif {
+      background-color: #b85c38;
+      color: #ffffff;
+      border-color: #8c4327;
+    }
+
+    .bolum-kutu {
+      background-color: #ffffff;
+      border: 1px solid #d9b6a7;
+      border-radius: 14px;
+      padding: 24px;
+      margin-top: 20px;
+      box-shadow: 0 4px 15px rgba(184, 92, 56, 0.06);
+    }
+
+    .baslik-kedi {
+      font-size: 24px;
+      color: #b85c38;
+      margin-bottom: 18px;
+      border-bottom: 2px solid #f4a261;
+      padding-bottom: 6px;
+    }
+
+    .bakim-listesi {
+      display: grid;
+      gap: 14px;
+    }
+
+    .bakim-kart {
+      background-color: #fffaf7;
+      border-left: 4px solid #e07a5f;
+      border-top: 1px solid #ebd1c5;
+      border-right: 1px solid #ebd1c5;
+      border-bottom: 1px solid #ebd1c5;
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .bakim-kart h3 {
+      color: #b85c38;
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .bakim-kart p {
+      font-size: 14px;
+      color: #5c4137;
+    }
+
+    .alt-bilgi {
+      margin-top: 25px;
+      text-align: center;
+      font-size: 12px;
+      color: #8c7368;
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <h1>Kedi Bakımı ve İpuçları</h1>
-        <nav>
-            <a href="index.html">Ana Sayfa</a><br>
-            <a href="cinsler.html">Kedi Cinsleri</a><br>
-            <a href="bakim.html">Kedi Bakımı</a><br>
-            <a href="iletisim.html">Iletisim</a><br>
-        </nav>
+
+  <div class="cerceve">
+
+    <header class="banner">
+      <div class="rozet">❤️ Sağlıklı &amp; Mutlu Yaşam</div>
+      <h1>Kedi Bakımı</h1>
+      <p>Kedinin sağlığını ve mutluluğunu korumak için temel bakım önerileri.</p>
     </header>
 
-    <main>
-        <h2> Temel Bakım İpuçları</h2>
-        <p>Sevimli dostumuzun sağlıklı ve mutlu yaşayabilmesi için dikkat etmemiz gerekenler:</p>
-        <ul>
-            <li><strong>Beslenme:</strong> Yaşına ve kilosuna uygun, kalitede mamalar tercih edilmelidi.</li>
-            <li><strong>Su İhtiyacı:</strong> Önünde her zaman taze ve temiz su bulundurulmalıdır.</li>
-            <li><strong>Veteriner Kontrolü:</strong> Düzenli aşıları ve kontrolleri aksatmamalıdır.</li>
-        </ul>
-            <p>Kedi bakımı ipuçları için <a href="https://tr.wikipedia.org/wiki/Kedi" target="_blank">Kedi Bakım Rehberi</a'ni ziyaret edebilirsiniz.</p>
+    <nav class="nav-menu">
+      <a href="index.html">🏠 Ana Sayfa</a>
+      <a href="cinsler.html">🐈 Kedi Cinsleri</a>
+      <a href="bakim.html" class="aktif">❤️ Kedi Bakımı</a>
+      <a href="iletisim.html">✉️ İletişim</a>
+    </nav>
+
+    <main class="bolum-kutu">
+      <h2 class="baslik-kedi">🐾 Temel Kedi Bakımı İpuçları</h2>
+
+      <div class="bakim-listesi">
+        <div class="bakim-kart">
+          <h3>🥣 Dengeli Beslenme ve Temiz Su</h3>
+          <p>Yaşına ve kilosuna uygun kaliteli mamalar tercih et; su kabını her gün tazeleyerek kedinin yeterli su içmesini sağla.</p>
+        </div>
+
+        <div class="bakim-kart">
+          <h3>🪮 Düzenli Tüy Taraması ve Kum Temizliği</h3>
+          <p>Tüylerini düzenli taramak hem tüy dökülmesini azaltır hem de tüy yumağı oluşumunu önler; kum kabını günlük temiz tut.</p>
+        </div>
+
+        <div class="bakim-kart">
+          <h3>🩺 Veteriner Kontrolleri ve Aşı Takvimi</h3>
+          <p>İç-dış parazit uygulamalarını ve rutin aşılarını aksatmadan takip etmek kedinin uzun ve sağlıklı bir ömür sürmesine yardımcı olur.</p>
+        </div>
+
+        <div class="bakim-kart">
+          <h3>🧶 Oyun, Tırmalama Tahtası ve İlgi</h3>
+          <p>Her gün kısa oyun seansları yapmak ve tırmalama tahtası bulundurmak hem fiziksel sağlığı hem de ruh halini destekler.</p>
+        </div>
+      </div>
     </main>
-    
+
+    <footer class="alt-bilgi">
+      © 2026 Sevimli Kediler Dünyası &bull; Portfolyo Projesi
+    </footer>
+
+  </div>
+
 </body>
 </html>
