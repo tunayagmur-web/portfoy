@@ -1,29 +1,226 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iletisim</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İletişim - Sevimli Kediler Dünyası</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fcf5f0;
+      color: #3e2723;
+      line-height: 1.6;
+      padding: 20px 15px 40px;
+    }
+
+    .cerceve {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .banner {
+      background: linear-gradient(135deg, #b85c38 0%, #e07a5f 60%, #f4a261 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 36px 20px;
+      border-radius: 14px;
+      border: 2px solid #8c4327;
+      box-shadow: 0 8px 20px rgba(184, 92, 56, 0.15);
+    }
+
+    .rozet {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .banner h1 {
+      font-size: 30px;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+
+    .banner p {
+      font-size: 14px;
+      color: #ffecd1;
+    }
+
+    .nav-menu {
+      background-color: #ffffff;
+      border: 2px solid #b85c38;
+      border-radius: 10px;
+      margin-top: 14px;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(184, 92, 56, 0.08);
+    }
+
+    .nav-menu a {
+      text-decoration: none;
+      color: #3e2723;
+      font-weight: bold;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background-color: #fdf2ec;
+      border: 1px solid #e6c6b8;
+      transition: 0.2s ease;
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a.aktif {
+      background-color: #b85c38;
+      color: #ffffff;
+      border-color: #8c4327;
+    }
+
+    .bolum-kutu {
+      background-color: #ffffff;
+      border: 1px solid #d9b6a7;
+      border-radius: 14px;
+      padding: 24px;
+      margin-top: 20px;
+      box-shadow: 0 4px 15px rgba(184, 92, 56, 0.06);
+    }
+
+    .baslik-kedi {
+      font-size: 24px;
+      color: #b85c38;
+      margin-bottom: 18px;
+      border-bottom: 2px solid #f4a261;
+      padding-bottom: 6px;
+    }
+
+    .form-grup {
+      margin-bottom: 14px;
+    }
+
+    .form-grup label {
+      display: block;
+      font-weight: bold;
+      font-size: 14px;
+      margin-bottom: 5px;
+      color: #3e2723;
+    }
+
+    .form-grup input,
+    .form-grup textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d9b6a7;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      background-color: #fffaf7;
+      color: #3e2723;
+    }
+
+    .form-grup input:focus,
+    .form-grup textarea:focus {
+      outline: none;
+      border-color: #b85c38;
+    }
+
+    .gonder-btn {
+      background-color: #b85c38;
+      color: #ffffff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .gonder-btn:hover {
+      background-color: #8c4327;
+    }
+
+    .durum-mesaji {
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #2e7d32;
+    }
+
+    .alt-bilgi {
+      margin-top: 25px;
+      text-align: center;
+      font-size: 12px;
+      color: #8c7368;
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <h1>İletişim Bilgileri</h1>
-        <nav>
-            <a href="index.html">Ana Sayfa</a><br>
-            <a href="cinsler.html">Kedi Cinsleri</a><br>
-            <a href="bakim.html">Kedi Bakımı</a><br>
-            <a href="iletisim.html">Iletisim</a><br>
-        </nav>
+
+  <div class="cerceve">
+
+    <header class="banner">
+      <div class="rozet">✉️ Bize Ulaşın</div>
+      <h1>İletişim</h1>
+      <p>Sorularını, önerilerini veya kedinle ilgili paylaşmak istediklerini yazabilirsin.</p>
     </header>
 
-    <main>
-        <h2>Bize Ulaşın</h2>
-        <p>Sorularınız ve önerileriniz için bizimle iletişime geçebilirsiniz:</p>
-        <ul>
-            <li><strong>E-posta:</strong> bilgi@sevimlikediler.com</li>
-        </ul>
-         <p>Bize harita üzerinden ulaşmak için <a href="https://www.google.com/maps" target="_blank">Google Haritalar</a>'nı kullanabilirsiniz.</p>
+    <nav class="nav-menu">
+      <a href="index.html">🏠 Ana Sayfa</a>
+      <a href="cinsler.html">🐈 Kedi Cinsleri</a>
+      <a href="bakim.html">❤️ Kedi Bakımı</a>
+      <a href="iletisim.html" class="aktif">✉️ İletişim</a>
+    </nav>
+
+    <main class="bolum-kutu">
+      <h2 class="baslik-kedi">🐾 İletişim Formu</h2>
+
+      <form id="iletisimFormu">
+        <div class="form-grup">
+          <label for="adSoyad">Ad Soyad</label>
+          <input type="text" id="adSoyad" name="adSoyad" placeholder="Adını yaz..." required>
+        </div>
+
+        <div class="form-grup">
+          <label for="eposta">E-posta</label>
+          <input type="email" id="eposta" name="eposta" placeholder="ornek@mail.com" required>
+        </div>
+
+        <div class="form-grup">
+          <label for="mesaj">Mesajın</label>
+          <textarea id="mesaj" name="mesaj" rows="4" placeholder="Mesajını buraya yaz..." required></textarea>
+        </div>
+
+        <button type="submit" class="gonder-btn">Mesaj Gönder</button>
+        <p id="durumMesaji" class="durum-mesaji" aria-live="polite"></p>
+      </form>
     </main>
-    
+
+    <footer class="alt-bilgi">
+      © 2026 Sevimli Kediler Dünyası &bull; Portfolyo Projesi
+    </footer>
+
+  </div>
+
+  <script>
+    document.getElementById("iletisimFormu").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("durumMesaji").textContent = "Mesajın alındı, teşekkürler!";
+      this.reset();
+    });
+  </script>
+
 </body>
 </html>
