@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Üye Kabul Formu</title>
+  <!-- Bootstrap 5 CSS CDN -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+</head>
+<body class="bg-light d-flex align-items-center justify-content-center min-vh-100 py-4">
+
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-sm-10 col-md-7 col-lg-5">
+        <div class="card border-dark border-2 shadow-sm">
+          <div class="card-header bg-white border-dark border-2 text-center py-3">
+            <h4 class="mb-0 fw-bold">Üye Kabul Formu</h4>
+          </div>
+
+          <div class="card-body p-4">
+            <form id="memberForm" novalidate>
+              <!-- Ad -->
+              <div class="mb-3">
+                <label for="ad" class="form-label fw-semibold">Ad</label>
+                <input
+                  type="text"
+                  class="form-control border-dark"
+                  id="ad"
+                  placeholder="Adınızı girin"
+                  required
+                />
+                <div class="invalid-feedback">
+                  Ad en az 3 karakter olmalıdır.
+                </div>
+              </div>
+
+              <!-- Soyad -->
+              <div class="mb-3">
+                <label for="soyad" class="form-label fw-semibold">Soyad</label>
+                <input
+                  type="text"
+                  class="form-control border-dark"
+                  id="soyad"
+                  placeholder="Soyadınızı girin"
+                  required
+                />
+                <div class="invalid-feedback">
+                  Soyad en az 3 karakter olmalıdır.
+                </div>
+              </div>
+
+              <!-- TC Kimlik -->
+              <div class="mb-3">
+                <label for="tc" class="form-label fw-semibold">TC</label>
+                <input
+                  type="text"
+                  class="form-control border-dark"
+                  id="tc"
+                  maxlength="11"
+                  inputmode="numeric"
+                  placeholder="11 haneli TC Kimlik No"
+                  required
+                />
+                <div id="tcFeedback" class="invalid-feedback">
+                  TC Kimlik numarası 11 haneli olmalı ve son rakamı çift olmalıdır.
+                </div>
+              </div>
+
+              <!-- Doğum Tarihi (GG / AA / YYYY) -->
+              <div class="mb-4">
+                <label class="form-label fw-semibold">Doğum Tarihi (GG / AA / YYYY)</label>
+                <div class="d-flex align-items-center gap-2">
+                  <input
+                    type="text"
+                    class="form-control border-dark text-center"
+                    id="gun"
+                    maxlength="2"
+                    inputmode="numeric"
+                    placeholder="GG"
+                    style="max-width: 72px;"
+                    aria-label="Gün"
+                  />
+                  <span class="fw-bold">/</span>
+                  <input
+                    type="text"
+                    class="form-control border-dark text-center"
+                    id="ay"
+                    maxlength="2"
+                    inputmode="numeric"
+                    placeholder="AA"
+                    style="max-width: 72px;"
+                    aria-label="Ay"
+                  />
+                  <span class="fw-bold">/</span>
+                  <input
+                    type="text"
+                    class="form-control border-dark text-center"
+                    id="yil"
+                    maxlength="4"
+                    inputmode="numeric"
+                    placeholder="YYYY"
+                    style="max-width: 100px;"
+                    aria-label="Yıl"
+                  />
+                </div>
+                <div id="dobFeedback" class="text-danger small mt-1 d-none"></div>
+              </div>
+
+              <!-- Gönder Butonu -->
+              <div class="d-grid">
+                <button type="submit" class="btn btn-dark fw-semibold py-2">
+                  Kaydı Tamamla
+                </button>
+              </div>
+            </form>
+
+            <!-- Sonuç Bildirim Alanı -->
+            <div id="resultAlert" class="alert mt-3 mb-0 d-none" role="alert"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+
+  <script>
+    const form = document.getElementById("memberForm");
+    const adInput = document.getElementById("ad");
+    const soyadInput = document.getElementById("soyad");
+    const tcInput = document.getElementById("tc");
+    const tcFeedback = document.getElementById("tcFeedback");
+    const gunInput = document.getElementById("gun");
+    const ayInput = document.getElementById("ay");
+    const yilInput = document.getElementById("yil");
+    const dobFeedback = document.getElementById("dobFeedback");
+    const resultAlert = document.getElementById("resultAlert");
+
+    // Sadece rakam girişine izin ver
+    [tcInput, gunInput, ayInput, yilInput].forEach((el) => {
+      el.addEventListener("input", () => {
+        el.value = el.value.replace(/\D/g, "");
+      });
+    });
+
+    // Tarih kutucukları arası otomatik geçiş
+    gunInput.addEventListener("input", () => {
+      if (gunInput.value.length === 2) ayInput.focus();
+    });
+    ayInput.addEventListener("input", () => {
+      if (ayInput.value.length === 2) yilInput.focus();
+    });
+
+    function setValidationState(input, isValid) {
+      input.classList.remove("is-valid", "is-invalid");
+      input.classList.add(isValid ? "is-valid" : "is-invalid");
+    }
+
+    function calculateAge(day, month, year) {
+      const today = new Date();
+      let age = today.getFullYear() - year;
+      const monthDiff = today.getMonth() + 1 - month;
+      const dayDiff = today.getDate() - day;
+      if (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) {
+        age--;
+      }
+      return age;
+    }
+
+    function isValidCalendarDate(day, month, year) {
+      if (year < 1900 || month < 1 || month > 12 || day < 1 || day > 31) {
+        return false;
+      }
+      const date = new Date(year, month - 1, day);
+      return (
+        date.getFullYear() === year &&
+        date.getMonth() === month - 1 &&
+        date.getDate() === day
+      );
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let isFormValid = true;
+
+      // 1. Ad kontrolü (en az 3 karakter)
+      const ad = adInput.value.trim();
+      const isAdValid = ad.length >= 3;
+      setValidationState(adInput, isAdValid);
+      if (!isAdValid) isFormValid = false;
+
+      // 2. Soyad kontrolü (en az 3 karakter)
+      const soyad = soyadInput.value.trim();
+      const isSoyadValid = soyad.length >= 3;
+      setValidationState(soyadInput, isSoyadValid);
+      if (!isSoyadValid) isFormValid = false;
+
+      // 3. TC Kimlik kontrolü (11 karakter + son rakam çift)
+      const tc = tcInput.value.trim();
+      let isTcValid = false;
+      if (tc.length !== 11 || !/^\d{11}$/.test(tc)) {
+        tcFeedback.textContent = "TC Kimlik numarası 11 karakter olmalıdır.";
+      } else if (Number(tc[10]) % 2 !== 0) {
+        tcFeedback.textContent = "TC Kimlik numarasının son rakamı çift olmalıdır.";
+      } else {
+        isTcValid = true;
+      }
+      setValidationState(tcInput, isTcValid);
+      if (!isTcValid) isFormValid = false;
+
+      // 4. Doğum tarihi ve 18 yaş kontrolü
+      const day = Number(gunInput.value);
+      const month = Number(ayInput.value);
+      const year = Number(yilInput.value);
+      let dobError = "";
+
+      if (!gunInput.value || !ayInput.value || yilInput.value.length !== 4) {
+        dobError = "Doğum tarihini GG / AA / YYYY formatında eksiksiz girin.";
+      } else if (!isValidCalendarDate(day, month, year)) {
+        dobError = "Geçerli bir takvim tarihi girin.";
+      } else if (new Date(year, month - 1, day) > new Date()) {
+        dobError = "Doğum tarihi bugünden ileri bir tarih olamaz.";
+      } else if (calculateAge(day, month, year) < 18) {
+        dobError = "18 yaşından küçük olamaz.";
+      }
+
+      const isDobValid = dobError === "";
+      [gunInput, ayInput, yilInput].forEach((el) => setValidationState(el, isDobValid));
+
+      if (!isDobValid) {
+        dobFeedback.textContent = dobError;
+        dobFeedback.classList.remove("d-none");
+        isFormValid = false;
+      } else {
+        dobFeedback.classList.add("d-none");
+      }
+
+      // Genel sonuç mesajı
+      resultAlert.classList.remove("d-none", "alert-success", "alert-danger");
+      if (isFormValid) {
+        resultAlert.classList.add("alert-success");
+        resultAlert.innerHTML = `<strong>Başarılı!</strong> ${ad} ${soyad} için üyelik kaydı onaylandı.`;
+      } else {
+        resultAlert.classList.add("alert-danger");
+        resultAlert.innerHTML = `<strong>Hata!</strong> Lütfen kırmızı ile işaretlenen alanları kurallara uygun düzeltin.`;
+      }
+    });
+  </script>
+</body>
+</html>
