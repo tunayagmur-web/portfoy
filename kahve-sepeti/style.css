@@ -1,0 +1,110 @@
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, Arial, sans-serif;
+  line-height: 1.5;
+  color: #2b2118;
+  background: #faf6f1;
+}
+.kap { width: min(100% - 2rem, 1100px); margin-inline: auto; }
+.ust { background: #3b2a1e; color: #fff; }
+.ust .kap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 0;
+}
+.logo { font-size: 1.5rem; font-weight: 700; }
+.sepet { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem; }
+#temizle { padding: 0.25rem 0.75rem; border: 0; border-radius: 6px; background: #c8a27a; cursor: pointer; }
+main { padding: 2rem 0; }
+
+.filtreler { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.filtre { padding: 0.4rem 1rem; border: 2px solid #3b2a1e; border-radius: 20px; background: #fff; color: #2b2118; cursor: pointer; }
+.filtre.aktif { background: #3b2a1e; color: #fff; }
+#hepsini-kapat { padding: 0.4rem 1rem; border: 2px solid #3b2a1e; border-radius: 20px; background: #faf6f1; color: #3b2a1e; cursor: pointer; }
+
+.kartlar { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+.kart { background: #fff; padding: 1.25rem; border: 2px solid #e6dccf; border-radius: 12px; }
+.kart h3 { margin: 0 0 0.25rem; }
+.kart p { margin: 0 0 0.75rem; }
+.ekle { padding: 0.4rem 1rem; border: 0; border-radius: 6px; background: #3b2a1e; color: #fff; cursor: pointer; }
+.kart.secili { border-color: #c8a27a; background: #fff7ec; }
+.detay-dugme { margin-left: 0.5rem; padding: 0.4rem 1rem; border: 2px solid #c8a27a; border-radius: 6px; background: #fff; color: #2b2118; cursor: pointer; }
+.detay { display: none; margin: 0.75rem 0 0; color: #6b5a4a; }
+
+.kutu {
+  width: min(100%, 560px);
+  margin: 2.5rem auto 0;
+  padding: 1.5rem;
+  background: #fff;
+  border: 2px solid #e6dccf;
+  border-radius: 12px;
+}
+.kutu h2 { margin: 0 0 1rem; font-size: 1.4rem; }
+#form { display: flex; gap: 0.5rem; }
+#yeni {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid #e6dccf;
+  border-radius: 6px;
+  font: inherit;
+}
+#form button {
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: #3b2a1e;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.kalan-karakter { margin: 0.35rem 0 0; font-size: 0.85rem; color: #6b5a4a; }
+#uyari { display: none; margin: 0.5rem 0 0; color: #b3261e; }
+#liste { margin: 1rem 0; padding: 0; list-style: none; }
+#liste li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #e6dccf;
+}
+#liste .metin { flex: 1; cursor: pointer; }
+#liste li.bitti .metin { text-decoration: line-through; color: #8a7b6c; }
+#liste .sil {
+  padding: 0.25rem 0.6rem;
+  border: 0;
+  border-radius: 6px;
+  background: #c8a27a;
+  color: #2b2118;
+  cursor: pointer;
+}
+.alt-cubuk {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+.durum { margin: 0; color: #6b5a4a; }
+#tamamlananSil {
+  padding: 0.3rem 0.75rem;
+  border: 0;
+  border-radius: 6px;
+  background: #c8a27a;
+  color: #2b2118;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+@media (min-width: 600px) {
+  .kartlar { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 900px) {
+  .ust .kap { flex-direction: row; justify-content: space-between; }
+  .kartlar { grid-template-columns: repeat(3, 1fr); }
+}
